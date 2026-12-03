@@ -3,10 +3,7 @@ InjectCode
 
 A Chrome extension to store and manage your own JavaScript and CSS and run it on the pages you choose.
 
-> Version 1 was available on the
-[Chrome Web Store](https://chrome.google.com/webstore/detail/injectcode/flhghpihapijancfhnicbnjifdodohpi), but it has
-been taken down because it wasn't migrated to Manifest V3 in time. Version 2 is that migration and is in the process of
-being published there again. Until then, install it from a release zip as described below.
+Available on the [Chrome Web Store](https://chrome.google.com/webstore/detail/injectcode/flhghpihapijancfhnicbnjifdodohpi).
 
 <img src="popup.png" width="1280" alt="The InjectCode popup showing Shared scripts and an Always on script under a URL pattern">
 
@@ -36,15 +33,22 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored, what the extension read
 Requires Chrome 138 or newer. It has also been tested on Chrome, Edge and Brave. Other desktop browsers based on
 Chromium 138 or newer should work too, but haven't been tested.
 
+1. Install InjectCode from the
+   [Chrome Web Store](https://chrome.google.com/webstore/detail/injectcode/flhghpihapijancfhnicbnjifdodohpi), or from a
+   release zip as described below.
+2. The InjectCode options page opens. **Read it and follow its setup first.** It walks you through the settings
+   InjectCode needs to run your scripts, such as **Allow User Scripts**, and explains how scripts are run and what to do
+   when they don't. You can reopen it any time from the gear icon in the popup.
+
+### Installing from a release zip
+
 Every release on the [Releases page](https://github.com/jaakkytt/InjectCode/releases) has the exact zip submitted to
-the Chrome Web Store, so you can see precisely what the extension contains:
+the Chrome Web Store, so you can see precisely what the extension contains. To install it instead of the store version:
 
 1. Download the zip from the release and extract it to a folder.
 2. Open `chrome://extensions` and turn on *Developer mode*.
 3. Click *Load unpacked* and select the extracted folder.
-4. The InjectCode options page opens. **Read it and follow its setup first.** It walks you through the settings
-   InjectCode needs to run your scripts, such as **Allow User Scripts**, and explains how scripts are run and what to do
-   when they don't. You can reopen it any time from the gear icon in the popup.
+4. Continue with the options page setup from step 2 above.
 
 An extension installed this way doesn't update automatically. To update, repeat these steps with the newer release.
 
@@ -64,6 +68,6 @@ changes.
 
 ## Issues and license
 
-Report bugs in [GitHub issues](https://github.com/jaakkytt/InjectCode/issues) and include the name and version of
-your browser. InjectCode is released under the [MIT License](LICENSE), third-party attributions are listed in
-[ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+Report bugs and feature requests in [GitHub issues](https://github.com/jaakkytt/InjectCode/issues), one issue per
+item. For bugs, include the name and version of your browser. InjectCode is released under the
+[MIT License](LICENSE), third-party attributions are listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
