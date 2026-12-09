@@ -12,7 +12,7 @@ import { useAccordionBodyBehavior } from './AccordionBody.behavior'
 import { Props } from './AccordionBody.types'
 import EditorSetup from './EditorSetup'
 import StatusIcon from './StatusIcon'
-import { EditorFrame, StatusSlot } from './AccordionBody.styles'
+import { EditorFrame, StatusLayer, StatusSlot } from './AccordionBody.styles'
 
 export default function AccordionBody({ scriptId, urlBlockId, value, language, onChange, onFocusChange }: Props) {
     const { editorSource, status, editorSettings, editorRef, handlers } = useAccordionBodyBehavior({
@@ -25,9 +25,6 @@ export default function AccordionBody({ scriptId, urlBlockId, value, language, o
 
     return (
         <EditorFrame onClick={handlers.stopClickPropagation}>
-            <StatusSlot>
-                <StatusIcon status={status} />
-            </StatusSlot>
             <Editor
                 key={editorSource.revision}
                 ref={editorRef}
@@ -43,6 +40,11 @@ export default function AccordionBody({ scriptId, urlBlockId, value, language, o
                 }}
             >
                 <EditorSetup hotkeys={editorSettings.hotkeys} />
+                <StatusLayer>
+                    <StatusSlot>
+                        <StatusIcon status={status} />
+                    </StatusSlot>
+                </StatusLayer>
             </Editor>
         </EditorFrame>
     )

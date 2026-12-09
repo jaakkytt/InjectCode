@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **[#8]** Autosave status in code blocks is shown with floppy disk icons instead of clouds
+
 ### Fixed
 
+- **[#8]** Autosave status icon no longer overlaps the editor's scrollbar or search box
 - **[#6]** Dragging a text selection out of a title field no longer cancels the edit
 
 ## [2.0.0] - 2026-11-27
@@ -56,8 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - added global function openTab(url) to open a new tab within your script (avoid recursion)
 - added global XhrMonitor object for working with ajax pages
 
-[#4]: https://github.com/jaakkytt/InjectCode/issues/4
+[#8]: https://github.com/jaakkytt/InjectCode/issues/8
 [#6]: https://github.com/jaakkytt/InjectCode/issues/6
+[#4]: https://github.com/jaakkytt/InjectCode/issues/4
 [2.0.0]: https://github.com/jaakkytt/InjectCode/tree/v2.0.0
 [1.1.0]: https://github.com/jaakkytt/InjectCode/tree/v1.1.0
 [1.0.0]: https://github.com/jaakkytt/InjectCode/tree/v1.0.0

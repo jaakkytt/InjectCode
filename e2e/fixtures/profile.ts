@@ -7,12 +7,14 @@ const EXTENSION_PATH = path.resolve(__dirname, '../../dist')
 const PROFILE_TEMPLATE = path.join(os.tmpdir(), 'injectcode-e2e-profile')
 const EXTENSION_ID_FILE = 'extension-id'
 const POPUP_VIEWPORT = { width: 620, height: 600 }
+const HIDE_SCROLLBARS_FLAG = '--hide-scrollbars'
 
-export async function launchWithExtension(userDataDir: string): Promise<BrowserContext> {
+export async function launchWithExtension(userDataDir: string, showScrollbars = false): Promise<BrowserContext> {
     return chromium.launchPersistentContext(userDataDir, {
         channel: 'chromium',
         chromiumSandbox: false,
         viewport: POPUP_VIEWPORT,
+        ignoreDefaultArgs: showScrollbars ? [HIDE_SCROLLBARS_FLAG] : [],
         args: [
             `--disable-extensions-except=${EXTENSION_PATH}`,
             `--load-extension=${EXTENSION_PATH}`,

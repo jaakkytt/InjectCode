@@ -12,6 +12,7 @@ export interface BrowserTab {
 }
 
 interface ExtensionFixtures {
+    showScrollbars: boolean
     extension: Extension
 }
 
@@ -19,17 +20,19 @@ export class Extension {
     private userDataDir: string
     private context: BrowserContext
     private extensionId: string
+    private showScrollbars: boolean
 
-    private constructor(userDataDir: string, context: BrowserContext, extensionId: string) {
+    private constructor(userDataDir: string, context: BrowserContext, extensionId: string, showScrollbars: boolean) {
         this.userDataDir = userDataDir
         this.context = context
         this.extensionId = extensionId
+        this.showScrollbars = showScrollbars
     }
 
-    static async launch(): Promise<Extension> {
+    static async launch(showScrollbars: boolean): Promise<Extension> {
         const userDataDir = cloneProfileTemplate()
-        const context = await launchWithExtension(userDataDir)
-        return new Extension(userDataDir, context, templateExtensionId())
+        const context = await launchWithExtension(userDataDir, showScrollbars)
+        return new Extension(userDataDir, context, templateExtensionId(), showScrollbars)
     }
 
     async dispose(): Promise<void> {
@@ -39,7 +42,7 @@ export class Extension {
 
     async restartBrowser(): Promise<void> {
         await this.context.close()
-        this.context = await launchWithExtension(this.userDataDir)
+        this.context = await launchWithExtension(this.userDataDir, this.showScrollbars)
     }
 
     async seedScripts(scripts: ScriptsByPattern): Promise<void> {
@@ -68,8 +71,9 @@ export class Extension {
 }
 
 export const test = base.extend<ExtensionFixtures>({
-    extension: async ({}, use) => {
-        const extension = await Extension.launch()
+    showScrollbars: [false, { option: true }],
+    extension: async ({ showScrollbars }, use) => {
+        const extension = await Extension.launch(showScrollbars)
         await use(extension)
         await extension.dispose()
     },

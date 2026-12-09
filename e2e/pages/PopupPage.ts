@@ -10,6 +10,11 @@ export interface EditorState {
     scrollTop: number
 }
 
+export interface HorizontalSpan {
+    left: number
+    right: number
+}
+
 export class PopupPage {
     readonly page: Page
 
@@ -35,6 +40,18 @@ export class PopupPage {
 
     codeBlockEditor(title: string): Locator {
         return this.codeBlockBody(title).getByRole('textbox')
+    }
+
+    statusIcon(title: string): Locator {
+        return this.codeBlockBody(title).locator('.MuiSvgIcon-root')
+    }
+
+    searchBox(title: string): Locator {
+        return this.codeBlockBody(title).locator('.prism-search')
+    }
+
+    editorFrame(title: string): Locator {
+        return this.codeBlockBody(title).locator('.prism-code-editor').locator('..')
     }
 
     newScriptUrlSelect(): Locator {
@@ -80,6 +97,16 @@ export class PopupPage {
         await this.codeBlockEditor(title).click()
         await this.page.keyboard.press('Control+End')
         await expect(this.codeBlockEditor(title)).toBeFocused()
+    }
+
+    async openSearchBox(title: string): Promise<void> {
+        await this.codeBlockEditor(title).click()
+        await this.page.keyboard.press('Control+f')
+        await expect(this.searchBox(title)).toBeVisible()
+    }
+
+    async waitForStatusIconFade(title: string): Promise<void> {
+        await expect(this.statusIcon(title)).toHaveCount(1)
     }
 
     async createUrlBlock(pattern: string): Promise<void> {
@@ -175,6 +202,24 @@ export class PopupPage {
         })
     }
 
+    async editorScrollbarSpan(title: string): Promise<HorizontalSpan> {
+        return this.codeBlockBody(title).locator('.prism-code-editor').evaluate((container: HTMLElement) => {
+            const right = container.getBoundingClientRect().right
+
+            return { left: right - (container.offsetWidth - container.clientWidth), right }
+        })
+    }
+
+    async editorBorderColor(title: string): Promise<string> {
+        return this.editorFrame(title).evaluate(frame => getComputedStyle(frame).borderTopColor)
+    }
+
+    async horizontalSpan(locator: Locator): Promise<HorizontalSpan> {
+        const box = await boxOf(locator)
+
+        return { left: box.x, right: box.x + box.width }
+    }
+
     async scrollEditor(title: string, scrollTop: number): Promise<void> {
         await this.codeBlockBody(title)
             .locator('.prism-code-editor')
@@ -216,9 +261,16 @@ export class PopupPage {
 }
 
 async function centerOf(locator: Locator): Promise<{ x: number, y: number }> {
+    const box = await boxOf(locator)
+
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+
+async function boxOf(locator: Locator): Promise<{ x: number, y: number, width: number, height: number }> {
     const box = await locator.boundingBox()
     if (!box) {
         throw new Error('Element has no bounding box')
     }
-    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+
+    return box
 }
