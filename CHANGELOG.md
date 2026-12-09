@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **[#6]** Dragging a text selection out of a title field no longer cancels the edit
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed
@@ -53,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - added global XhrMonitor object for working with ajax pages
 
 [#4]: https://github.com/jaakkytt/InjectCode/issues/4
+[#6]: https://github.com/jaakkytt/InjectCode/issues/6
 [2.0.0]: https://github.com/jaakkytt/InjectCode/tree/v2.0.0
 [1.1.0]: https://github.com/jaakkytt/InjectCode/tree/v1.1.0
 [1.0.0]: https://github.com/jaakkytt/InjectCode/tree/v1.0.0

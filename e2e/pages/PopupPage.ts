@@ -41,6 +41,14 @@ export class PopupPage {
         return this.page.getByRole('dialog').getByRole('combobox')
     }
 
+    titleField(header: Locator): Locator {
+        return header.getByRole('textbox')
+    }
+
+    saveTitleButton(header: Locator): Locator {
+        return header.getByRole('button', { name: 'Save' })
+    }
+
     async waitForLists(): Promise<void> {
         await expect(this.viewTab('Currently Matching')).toBeVisible()
     }
@@ -125,6 +133,27 @@ export class PopupPage {
         await header.getByRole('textbox').fill(newPattern)
         await this.page.keyboard.press('Enter')
         await expect(this.urlBlockHeader(newPattern)).toBeVisible()
+    }
+
+    async startTitleEdit(header: Locator): Promise<void> {
+        await header.getByRole('button', { name: 'Edit' }).click()
+        await expect(this.titleField(header)).toBeFocused()
+    }
+
+    async appendToTitle(header: Locator, text: string): Promise<void> {
+        await this.titleField(header).press('End')
+        await this.titleField(header).pressSequentially(text)
+    }
+
+    async pressAndReleaseOver(from: Locator, to: Locator): Promise<void> {
+        const start = await centerOf(from)
+        const end = await centerOf(to)
+
+        await this.page.mouse.move(start.x, start.y)
+        await this.page.mouse.down()
+        await this.page.mouse.move(end.x, end.y, { steps: DRAG_STEPS })
+        await this.page.mouse.up()
+        await this.settleLayout()
     }
 
     async headerTop(header: Locator): Promise<number> {

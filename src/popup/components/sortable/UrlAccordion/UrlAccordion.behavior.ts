@@ -48,8 +48,22 @@ export function useUrlAccordionBehavior() {
         return () => window.removeEventListener('resize', suppressDuringDrag)
     }, [])
 
+    function accordionChange(panel: string) {
+        return (event: React.SyntheticEvent, isExpanded: boolean) => {
+            if (isTitleFieldFocused(event)) {
+                return
+            }
+
+            accordions.setCodeBlockOpen(panel, findContainer(items, panel) ?? panel, isExpanded)
+        }
+    }
+
     function parentAccordionChange(panel: string) {
-        return (_event: React.SyntheticEvent, isExpanded: boolean) => {
+        return (event: React.SyntheticEvent, isExpanded: boolean) => {
+            if (isTitleFieldFocused(event)) {
+                return
+            }
+
             accordions.setUrlBlockOpen(panel, isExpanded)
         }
     }
@@ -169,21 +183,26 @@ export function useUrlAccordionBehavior() {
         sensors,
         dropAnimation,
         handlers: {
+            accordionChange,
             dragCancel,
             dragEnd,
             dragOver,
             dragStart,
             parentAccordionChange,
             removeContainer: (containerId: string) => dispatch({ name: 'deleted', id: containerId }),
-            accordionChange: (panel: string) => (_event: React.SyntheticEvent, isExpanded: boolean) => {
-                accordions.setCodeBlockOpen(panel, findContainer(items, panel) ?? panel, isExpanded)
-            },
             renameParentAccordionKey: (oldKey: string, newKey: string) => {
                 dispatch({ name: 'renamed', id: oldKey, title: newKey })
                 accordions.renameUrlBlock(oldKey, newKey)
             },
         },
     }
+}
+
+function isTitleFieldFocused(toggleEvent: React.SyntheticEvent) {
+    const header = toggleEvent.currentTarget
+    const focused = document.activeElement
+
+    return focused instanceof HTMLInputElement && header.contains(focused)
 }
 
 function findContainer(items: ScriptsByPattern, id: string) {
