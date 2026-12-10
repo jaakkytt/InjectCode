@@ -2,6 +2,7 @@ import { type BrowserContext, test as base } from '@playwright/test'
 
 import type { ViewRestoreMode } from '../../src/shared/service/settings/viewRestoreMode'
 import type { ScriptsByPattern } from '../../src/shared/types'
+import { OptionsPage } from '../pages/OptionsPage'
 import { PopupPage } from '../pages/PopupPage'
 import { STORAGE_SCRIPTS, STORAGE_VIEW_RESTORE_MODE } from '../../src/shared/constants'
 import { cloneProfileTemplate, launchWithExtension, removeProfile, templateExtensionId } from './profile'
@@ -60,7 +61,18 @@ export class Extension {
 
         const popup = new PopupPage(page)
         await popup.waitForLists()
+
         return popup
+    }
+
+    async openOptions(): Promise<OptionsPage> {
+        const page = await this.context.newPage()
+        await page.goto(`chrome-extension://${this.extensionId}/options.html`)
+
+        const options = new OptionsPage(page)
+        await options.waitForSettings()
+
+        return options
     }
 
     private async setStorage(key: string, value: unknown): Promise<void> {

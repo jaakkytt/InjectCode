@@ -20,6 +20,7 @@ import LegacyImportNotice from './backup/LegacyImportNotice'
 import BuildInfo from './BuildInfo'
 import AlwaysOnTimingSelect from './inputs/AlwaysOnTimingSelect'
 import AutoHideSelect from './inputs/AutoHideSelect'
+import BarPinToggle from './inputs/BarPinToggle'
 import DarkModeToggle from './inputs/DarkModeToggle'
 import HotkeyInput from './inputs/HotkeyInput'
 import InjectionTimeoutInput from './inputs/InjectionTimeoutInput'
@@ -50,6 +51,7 @@ import {
 } from '../shared/constants'
 import {
     ActiveModeIcon,
+    AddIcon,
     AllTabsScopeIcon,
     AlwaysOnModeIcon,
     ButtonRow,
@@ -225,6 +227,27 @@ const Options = () => (
                                     <SettingText>
                                         Show tooltip hints on buttons such as Run and Delete. Each hint stops appearing
                                         after it has been shown a number of times. <ResetTooltipsLink />
+                                    </SettingText>
+                                </div>
+                            </Setting>
+
+                            <Setting>
+                                <BarPinToggle bar="header" />
+                                <div>
+                                    <SettingTitle>Pin header</SettingTitle>
+                                    <SettingText>
+                                        Keep the view tabs at the top of the popup while its content scrolls.
+                                    </SettingText>
+                                </div>
+                            </Setting>
+
+                            <Setting>
+                                <BarPinToggle bar="footer" />
+                                <div>
+                                    <SettingTitle>Pin footer</SettingTitle>
+                                    <SettingText>
+                                        Keep <RunIcon /> <Primary>Run all</Primary>, the scope switch and the{' '}
+                                        <AddIcon /> button at the bottom of the popup while its content scrolls.
                                     </SettingText>
                                 </div>
                             </Setting>

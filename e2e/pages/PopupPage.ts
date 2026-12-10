@@ -15,11 +15,28 @@ export interface HorizontalSpan {
     right: number
 }
 
+export interface VerticalSpan {
+    top: number
+    bottom: number
+}
+
 export class PopupPage {
     readonly page: Page
 
     constructor(page: Page) {
         this.page = page
+    }
+
+    headerBar(): Locator {
+        return this.page.getByRole('tablist')
+    }
+
+    footerBar(): Locator {
+        return this.runAllButton().locator('../..')
+    }
+
+    runAllButton(): Locator {
+        return this.page.getByRole('button', { name: 'Run all' })
     }
 
     viewTab(name: ViewName): Locator {
@@ -218,6 +235,12 @@ export class PopupPage {
         const box = await boxOf(locator)
 
         return { left: box.x, right: box.x + box.width }
+    }
+
+    async verticalSpan(locator: Locator): Promise<VerticalSpan> {
+        const box = await boxOf(locator)
+
+        return { top: box.y, bottom: box.y + box.height }
     }
 
     async scrollEditor(title: string, scrollTop: number): Promise<void> {

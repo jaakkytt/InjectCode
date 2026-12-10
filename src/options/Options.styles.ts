@@ -1,3 +1,4 @@
+import AddCircleIcon from '@mui/icons-material/AddCircle'
 import AdsClickIcon from '@mui/icons-material/AdsClick'
 import BoltIcon from '@mui/icons-material/Bolt'
 import LocationOnIcon from '@mui/icons-material/LocationOn'
@@ -37,6 +38,11 @@ export const TopBarLogo = styled('img')(({ theme }) => ({
 }))
 
 export const RunIcon = styled(PlayCircleOutlineIcon)(({ theme }) => ({
+    verticalAlign: 'middle',
+    color: theme.palette.primary.main,
+}))
+
+export const AddIcon = styled(AddCircleIcon)(({ theme }) => ({
     verticalAlign: 'middle',
     color: theme.palette.primary.main,
 }))
