@@ -4,3 +4,7 @@ allowBuilds:
   unrs-resolver: false
 audit:
   ignorePrune: true
+  ignore:
+    - GHSA-4x64-245j-54h4 # css-what: only parses fixed selectors in html-webpack-plugin's build error formatter,
+    - GHSA-2xp8-p559-r942 # css-what: and no update reaches the fix
+    - GHSA-9j36-46c5-8qff # css-what

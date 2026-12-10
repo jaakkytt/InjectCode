@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **[#9]** Empty blocks show how to add a script: drag one in or use the + button
 - **[#8]** Autosave status in code blocks is shown with floppy disk icons instead of clouds
 
 ### Fixed
@@ -61,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - added global function openTab(url) to open a new tab within your script (avoid recursion)
 - added global XhrMonitor object for working with ajax pages
 
+[#9]: https://github.com/jaakkytt/InjectCode/issues/9
 [#8]: https://github.com/jaakkytt/InjectCode/issues/8
 [#6]: https://github.com/jaakkytt/InjectCode/issues/6
 [#4]: https://github.com/jaakkytt/InjectCode/issues/4

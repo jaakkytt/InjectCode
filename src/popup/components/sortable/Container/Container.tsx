@@ -1,4 +1,3 @@
-import Typography from '@mui/material/Typography'
 import React from 'react'
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 
@@ -6,6 +5,7 @@ import ScriptAccordion from '../ScriptAccordion'
 import { useContainerBehavior } from './Container.behavior'
 import { DropArea } from './Container.styles'
 import { Props } from './Container.types'
+import EmptyHint from './EmptyHint'
 
 export default function Container({ id, expandedPanel, onAccordionChange }: Props) {
     const { isOver, setNodeRef, items, itemIds } = useContainerBehavior(id)
@@ -24,9 +24,7 @@ export default function Container({ id, expandedPanel, onAccordionChange }: Prop
                         />
                     ))
                 ) : (
-                    <Typography component="div">
-                        Add scripts here
-                    </Typography>
+                    <EmptyHint />
                 )}
             </DropArea>
         </SortableContext>
