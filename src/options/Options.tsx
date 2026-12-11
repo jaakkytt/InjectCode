@@ -12,6 +12,7 @@ import Box from '@mui/material/Box'
 import React from 'react'
 import { Alert, AppBar, Toolbar } from '@mui/material'
 
+import AddIconRef from '../shared/components/AddIconRef'
 import { isUserScriptsEnabled } from '../shared/service/userScripts'
 import BackupNotice from './backup/BackupNotice'
 import ExportButton from './backup/ExportButton'
@@ -51,13 +52,13 @@ import {
 } from '../shared/constants'
 import {
     ActiveModeIcon,
-    AddIcon,
     AllTabsScopeIcon,
     AlwaysOnModeIcon,
     ButtonRow,
     Collapsible,
     CollapsibleSummary,
     CurrentTabScopeIcon,
+    DeleteIcon,
     Disabled,
     DisabledModeIcon,
     Page,
@@ -247,7 +248,8 @@ const Options = () => (
                                     <SettingTitle>Pin footer</SettingTitle>
                                     <SettingText>
                                         Keep <RunIcon /> <Primary>Run all</Primary>, the scope switch and the{' '}
-                                        <AddIcon /> button at the bottom of the popup while its content scrolls.
+                                        <AddIconRef color="primary" /> button at the bottom of the popup while its
+                                        content scrolls.
                                     </SettingText>
                                 </div>
                             </Setting>
@@ -715,6 +717,27 @@ const Options = () => (
                                     full, saving in the popup fails. Make room by deleting scripts you no longer need,
                                     and export a backup first if you want to keep a copy of them.
                                 </TopicText>
+                            </TroubleshootingTopic>
+
+                            <TroubleshootingTopic>
+                                <TroubleshootingHeading expandIcon={<ExpandMoreIcon />}>
+                                    Where is the <RunIcon /> or <DeleteIcon /> button?
+                                </TroubleshootingHeading>
+                                <TopicList>
+                                    <li>
+                                        A URL shows <RunIcon /> <Primary>Run</Primary> while it has scripts and{' '}
+                                        <DeleteIcon /> <Primary>Delete</Primary> once it has none. To delete a URL,
+                                        first delete its scripts or drag them out.
+                                    </li>
+                                    <li>
+                                        Shared has neither button: its scripts can't be run on their own, and Shared
+                                        itself can't be deleted. The scripts in Shared have no <RunIcon />{' '}
+                                        <Primary>Run</Primary> either.
+                                    </li>
+                                    <li>
+                                        A script shows <DeleteIcon /> <Primary>Delete</Primary> once you open it.
+                                    </li>
+                                </TopicList>
                             </TroubleshootingTopic>
                         </TroubleshootingTopics>
                     </Section>

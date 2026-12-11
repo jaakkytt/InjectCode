@@ -1,6 +1,6 @@
 import DeleteIcon from '@mui/icons-material/Delete'
+import { IconButton } from '@mui/material'
 import React from 'react'
-import { Fade, IconButton } from '@mui/material'
 
 import TutorialTooltip from '../TutorialTooltip'
 import { useConfirmDeleteButtonBehavior } from './ConfirmDeleteButton.behavior'
@@ -17,8 +17,6 @@ const ConfirmDeleteButton = ({ onConfirm, showDeleteTooltip, placement }: Props)
             open={tooltipOpen}
             title={tooltipTitle}
             placement={placement}
-            slots={{ transition: Fade }}
-            arrow
         >
             <IconButton
                 color={isConfirming ? 'warning' : 'primary'}

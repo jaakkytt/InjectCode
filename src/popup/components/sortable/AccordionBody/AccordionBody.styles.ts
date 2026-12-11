@@ -5,9 +5,7 @@ import { STATUS_ICON_SIZE } from './StatusIcon'
 
 const STATUS_ICON_COLOR = '--status-icon-color'
 const STATUS_ICON_INSET = 1
-const SEARCH_BOX_GAP = 3
-const SEARCH_BOX_INSET = STATUS_ICON_INSET + STATUS_ICON_SIZE + SEARCH_BOX_GAP
-const EDITOR_CONTENT_MARGIN = '0.5em'
+const SEARCH_BOX_INSET = STATUS_ICON_INSET + STATUS_ICON_SIZE + 3
 
 export const StatusLayer = styled(Box)({
     position: 'absolute',
@@ -22,7 +20,7 @@ export const StatusSlot = styled(Box)({
     position: 'sticky',
     top: STATUS_ICON_INSET,
     right: STATUS_ICON_INSET,
-    marginTop: `-${EDITOR_CONTENT_MARGIN}`,
+    marginTop: '-0.5em',
     zIndex: 2,
     display: 'flex',
     color: `var(${STATUS_ICON_COLOR})`,

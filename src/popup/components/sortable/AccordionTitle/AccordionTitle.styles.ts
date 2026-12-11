@@ -9,3 +9,8 @@ export const titleValueSx: SxProps<Theme> = {
     flexGrow: 1,
     textWrap: 'auto',
 }
+
+export const captionSx: SxProps<Theme> = {
+    marginLeft: '4px',
+    color: 'text.secondary',
+}

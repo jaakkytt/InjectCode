@@ -4,7 +4,7 @@ import LinkIcon from '@mui/icons-material/Link'
 import AccordionDetails from '@mui/material/AccordionDetails'
 import Box from '@mui/material/Box'
 import React from 'react'
-import { Accordion, Fade, IconButton, Typography } from '@mui/material'
+import { Accordion, IconButton, Typography } from '@mui/material'
 
 import { SHARED_CODE } from '../../../../shared/constants'
 import { ScriptsProvider } from '../../../providers/ScriptsProvider'
@@ -46,6 +46,7 @@ export default function AccordionItem({
                 <Box sx={headerRowSx}>
                     <AccordionTitle
                         value={containerId}
+                        caption={containerId === SHARED_CODE ? 'runs with every URL\'s scripts' : undefined}
                         allowEditing={allowEditing}
                         onChange={handlers.titleChange}
                         inputValidator={handlers.validateTitle}
@@ -54,10 +55,8 @@ export default function AccordionItem({
                         <Typography component="span" sx={titleIconWrapperSx}>
                             {containerId === SHARED_CODE ? (
                                 <TutorialTooltip
-                                    title="Automatically included with any active script"
+                                    title="Runs first whenever a URL's scripts run. Never on its own."
                                     placement="top"
-                                    slots={{ transition: Fade }}
-                                    arrow
                                 >
                                     <IconButton color="warning" component="span">
                                         <InfoOutlineIcon />
@@ -73,7 +72,12 @@ export default function AccordionItem({
                     {containerId !== SHARED_CODE && (
                         items.length > 0 ? (
                             <Typography component="span">
-                                <TutorialTooltip title="Run" placement="left" slots={{ transition: Fade }} arrow>
+                                <TutorialTooltip
+                                    title="Run"
+                                    disabledTitle="No enabled scripts for this URL"
+                                    isChildDisabled={play.disabled}
+                                    placement="left"
+                                >
                                     <IconButton
                                         component="span"
                                         color="primary"

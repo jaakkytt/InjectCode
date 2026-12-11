@@ -2,6 +2,7 @@ import React from 'react'
 
 export interface Props {
     value: string
+    caption?: string
     allowEditing: boolean
     onChange: (newValue: string) => void
     inputValidator?: (input: string) => string | undefined

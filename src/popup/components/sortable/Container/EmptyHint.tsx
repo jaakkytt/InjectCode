@@ -1,6 +1,7 @@
-import AddCircleIcon from '@mui/icons-material/AddCircle'
 import DragHandleIcon from '@mui/icons-material/DragHandle'
 import { styled } from '@mui/material/styles'
+
+import AddIconRef from '../../../../shared/components/AddIconRef'
 
 const Hint = styled('div')(({ theme }) => ({
     ...theme.typography.body1,
@@ -9,13 +10,12 @@ const Hint = styled('div')(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     gap: 5,
-    '& > svg': { color: theme.palette.action.disabled },
 }))
 
 export default function EmptyHint() {
     return (
         <Hint>
-            <DragHandleIcon /> Drag or <AddCircleIcon /> add a script here
+            <DragHandleIcon color="disabled" /> Drag or <AddIconRef color="disabled" /> add a script here
         </Hint>
     )
 }

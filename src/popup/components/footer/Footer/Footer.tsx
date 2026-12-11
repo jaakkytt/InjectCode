@@ -3,6 +3,7 @@ import React from 'react'
 import { Button, Stack } from '@mui/material'
 
 import { PlayBadgeIcon } from '../../PlayBadgeIcon'
+import TutorialTooltip from '../../TutorialTooltip'
 import ExpandingActionButton from '../ExpandingActionButton'
 import { IconSwitch } from '../IconSwitch'
 import { useFooterBehavior } from './Footer.behavior'
@@ -17,12 +18,19 @@ const Footer = () => {
             <GlobalStyles styles={pageScrollPadding(isPinned)} />
             <Stack direction="row" spacing={1} sx={rootStackSx(isPinned)}>
                 <Stack direction="row" spacing={2} sx={leftStackSx}>
-                    <Button
-                        startIcon={<PlayBadgeIcon count={play.activeCount} />}
-                        variant="contained"
-                        sx={runAllButtonSx}
-                        {...play.buttonProps}
-                    >Run all</Button>
+                    <TutorialTooltip
+                        title=""
+                        disabledTitle="No enabled scripts under any URL"
+                        isChildDisabled={play.disabled}
+                        placement="top"
+                    >
+                        <Button
+                            startIcon={<PlayBadgeIcon count={play.activeCount} />}
+                            variant="contained"
+                            sx={runAllButtonSx}
+                            {...play.buttonProps}
+                        >Run all</Button>
+                    </TutorialTooltip>
                     <Stack direction="row" spacing={0} sx={scopeStackSx}>
                         <TintedScopeButton
                             color="success"

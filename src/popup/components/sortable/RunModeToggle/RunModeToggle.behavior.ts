@@ -14,10 +14,17 @@ const LABEL: Record<ScriptRunMode, string> = {
     always: 'Always on - runs automatically on matching pages',
 }
 
+const SHARED_LABEL: Record<ScriptRunMode, string> = {
+    disabled: 'Disabled',
+    active: 'Active - runs with a URL\'s scripts when played',
+    always: 'Always on - also runs with a URL\'s Always on scripts',
+}
+
 const EDIT_DOWNGRADE_WARNING = 'Edit will downgrade to Active'
 
-export function useRunModeToggleBehavior({ mode, onModeChange, warning }: Props) {
+export function useRunModeToggleBehavior({ mode, onModeChange, warning, isInShared }: Props) {
     const [hoverOpen, setHoverOpen] = useState(false)
+    const label = isInShared ? SHARED_LABEL : LABEL
 
     function nextMode(): ScriptRunMode {
         return MODES[(MODES.indexOf(mode) + 1) % MODES.length]
@@ -25,7 +32,7 @@ export function useRunModeToggleBehavior({ mode, onModeChange, warning }: Props)
 
     return {
         Icon: ICON[mode],
-        tooltipTitle: warning ? EDIT_DOWNGRADE_WARNING : LABEL[mode],
+        tooltipTitle: warning ? EDIT_DOWNGRADE_WARNING : label[mode],
         tooltipOpen: warning || hoverOpen,
         handlers: {
             closeTooltip: () => setHoverOpen(false),

@@ -32,7 +32,7 @@ export class PopupPage {
     }
 
     footerBar(): Locator {
-        return this.runAllButton().locator('../..')
+        return this.runAllButton().locator('../../..')
     }
 
     runAllButton(): Locator {
@@ -128,7 +128,7 @@ export class PopupPage {
 
     async createUrlBlock(pattern: string): Promise<void> {
         await this.openActionMenu()
-        await this.page.getByRole('button').filter({ hasText: 'URL' }).click()
+        await this.actionMenuItem('URL').click()
         const dialog = this.page.getByRole('dialog')
         await dialog.getByRole('textbox').fill(pattern)
         await dialog.getByRole('button', { name: 'Add' }).click()
@@ -137,7 +137,7 @@ export class PopupPage {
 
     async openNewScriptDialog(): Promise<void> {
         await this.openActionMenu()
-        await this.page.getByRole('button').filter({ hasText: 'Script' }).click()
+        await this.actionMenuItem('Script').click()
         await expect(this.page.getByRole('dialog')).toBeVisible()
     }
 
@@ -279,7 +279,11 @@ export class PopupPage {
 
     private async openActionMenu(): Promise<void> {
         await this.page.locator('.MuiFab-root').first().click()
-        await expect(this.page.getByRole('button').filter({ hasText: 'URL' })).toBeVisible()
+        await expect(this.actionMenuItem('URL')).toBeVisible()
+    }
+
+    private actionMenuItem(label: 'URL' | 'Script'): Locator {
+        return this.page.locator('.MuiFab-root').filter({ hasText: label })
     }
 }
 

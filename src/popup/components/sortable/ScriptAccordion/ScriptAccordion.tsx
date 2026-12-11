@@ -3,12 +3,12 @@ import DragHandleIcon from '@mui/icons-material/DragHandle'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import JavascriptIcon from '@mui/icons-material/Javascript'
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined'
+import { IconButton } from '@mui/material'
 import Accordion from '@mui/material/Accordion'
 import AccordionDetails from '@mui/material/AccordionDetails'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import React from 'react'
-import { Fade, IconButton } from '@mui/material'
 
 import { SHARED_CODE } from '../../../../shared/constants'
 import ConfirmDeleteButton from '../../ConfirmDeleteButton'
@@ -99,7 +99,12 @@ export default function ScriptAccordion(
                                 component="span"
                                 onClick={handlers.stopClickPropagation}
                             >
-                                <TutorialTooltip title="Run" placement="top" slots={{ transition: Fade }} arrow>
+                                <TutorialTooltip
+                                    title="Run"
+                                    disabledTitle="Disabled. Switch it to Active to run it."
+                                    isChildDisabled={play.disabled}
+                                    placement="top"
+                                >
                                     <IconButton
                                         component="span"
                                         color="primary"
@@ -116,6 +121,7 @@ export default function ScriptAccordion(
                                 mode={item.runMode}
                                 onModeChange={handlers.runModeChange}
                                 warning={contentFocused && item.runMode === 'always'}
+                                isInShared={parentId === SHARED_CODE}
                             />
                         </Typography>
                         <Typography
