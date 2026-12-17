@@ -8,6 +8,8 @@ const Hint = styled('div')(({ theme }) => ({
     color: theme.palette.text.secondary,
     margin: 'auto',
     display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
     alignItems: 'center',
     gap: 5,
 }))

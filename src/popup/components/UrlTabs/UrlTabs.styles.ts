@@ -1,11 +1,17 @@
 import { AppBarProps } from '@mui/material/AppBar'
 import { alpha, SxProps, Theme } from '@mui/material/styles'
 
-const HEADER_HEIGHT = 48
+import { NARROW_POPUP_MEDIA } from '../../styles/popupMedia'
+
+const iconOnlyTabsSx = {
+    '& .MuiTab-root': { minWidth: 0, fontSize: 0 },
+    '& .MuiTab-icon': { margin: 0 },
+}
 
 const baseHeaderSx = {
     mb: 1,
-    '& .MuiButtonBase-root': { minHeight: HEADER_HEIGHT },
+    '& .MuiButtonBase-root': { minHeight: 48 },
+    [NARROW_POPUP_MEDIA]: iconOnlyTabsSx,
 }
 
 export function headerPosition(isPinned: boolean): AppBarProps['position'] {
@@ -16,8 +22,8 @@ export function headerSx(isPinned: boolean): SxProps<Theme> {
     return isPinned ? pinnedHeaderSx : baseHeaderSx
 }
 
-export function pageStyles(isHeaderPinned: boolean) {
-    return isHeaderPinned ? pinnedHeaderPageStyles : {}
+export function pageStyles(isHeaderPinned: boolean, headerHeight: number) {
+    return isHeaderPinned ? pinnedHeaderPageStyles(headerHeight) : {}
 }
 
 function pinnedHeaderSx(theme: Theme) {
@@ -29,16 +35,18 @@ function pinnedHeaderSx(theme: Theme) {
     }
 }
 
-function pinnedHeaderPageStyles(theme: Theme) {
-    const color = headerColor(theme)
+function pinnedHeaderPageStyles(headerHeight: number) {
+    return (theme: Theme) => {
+        const color = headerColor(theme)
 
-    return {
-        html: { scrollPaddingTop: HEADER_HEIGHT + 8 },
-        body: {
-            backgroundImage: `linear-gradient(${color}, ${color})`,
-            backgroundSize: `100% ${HEADER_HEIGHT}px`,
-            backgroundRepeat: 'no-repeat',
-        },
+        return {
+            '#root': { scrollPaddingTop: headerHeight + 8 },
+            body: {
+                backgroundImage: `linear-gradient(${color}, ${color})`,
+                backgroundSize: `100% ${headerHeight}px`,
+                backgroundRepeat: 'no-repeat',
+            },
+        }
     }
 }
 

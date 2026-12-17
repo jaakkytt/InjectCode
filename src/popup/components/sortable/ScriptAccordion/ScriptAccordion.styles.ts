@@ -6,14 +6,13 @@ import { SxProps, Theme } from '@mui/material'
 import MuiAccordionSummary, { accordionSummaryClasses, AccordionSummaryProps } from '@mui/material/AccordionSummary'
 
 import { ScriptRunMode } from '../../../../shared/types'
-
-export const expandIconSx: SxProps<Theme> = { marginLeft: '4px' }
+import { narrowPopupSidePaddingSx } from '../../../styles/popupMedia'
 
 export const accordionSx: SxProps<Theme> = { '&.Mui-expanded': { margin: '8px 0' } }
 
 export const accordionDetailsSx: SxProps<Theme> = { padding: '0 8px 8px' }
 
-export const headerRowSx: SxProps<Theme> = { display: 'flex', alignItems: 'center', width: '100%' }
+export const headerRowSx: SxProps<Theme> = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', width: '100%' }
 
 export const dragHandleWrapperStyle: React.CSSProperties = { cursor: 'grab', marginRight: 8 }
 
@@ -38,6 +37,10 @@ export const AccordionSummary = styled(
     [`& .${accordionSummaryClasses.content}.${accordionSummaryClasses.expanded}`]: {
         margin: 0,
     },
+    [`& .${accordionSummaryClasses.expandIconWrapper}`]: {
+        marginLeft: 4,
+    },
+    ...narrowPopupSidePaddingSx,
 }))
 
 export const TypeIconOverlay = styled('span')({

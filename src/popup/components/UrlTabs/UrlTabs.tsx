@@ -14,12 +14,12 @@ import { Props } from './UrlTabs.types'
 import { headerPosition, headerSx, pageStyles } from './UrlTabs.styles'
 
 const UrlTabs = ({ curren, all, currentFooter, allFooter }: Props) => {
-    const { tabIndex, isHeaderPinned, handlers } = useUrlTabsBehavior()
+    const { tabIndex, isHeaderPinned, headerRef, headerHeight, handlers } = useUrlTabsBehavior()
 
     return (
         <>
-            <GlobalStyles styles={pageStyles(isHeaderPinned)} />
-            <AppBar position={headerPosition(isHeaderPinned)} sx={headerSx(isHeaderPinned)}>
+            <GlobalStyles styles={pageStyles(isHeaderPinned, headerHeight)} />
+            <AppBar ref={headerRef} position={headerPosition(isHeaderPinned)} sx={headerSx(isHeaderPinned)}>
                 <Tabs
                     value={tabIndex}
                     onChange={handlers.change}

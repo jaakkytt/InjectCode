@@ -25,7 +25,6 @@ import {
     deleteButtonWrapperSx,
     dragHandleButtonStyle,
     dragHandleWrapperStyle,
-    expandIconSx,
     headerRowSx,
     rootStyle,
     TypeIconOverlay,
@@ -44,8 +43,10 @@ export default function ScriptAccordion(
         play,
         contentFocused,
         restoreAnchorRef,
+        headerRef,
+        isMaximized,
         handlers,
-    } = useScriptAccordionBehavior({ item, parentId })
+    } = useScriptAccordionBehavior({ item, parentId, onAccordionChange })
 
     const isExpanded = expandedPanel === item.id
 
@@ -53,18 +54,20 @@ export default function ScriptAccordion(
         <div
             ref={setNodeRef}
             style={rootStyle(transform, transition, isDragging)}
+            data-maximized={isMaximized || undefined}
         >
             <Accordion
-                expanded={!isDragging && isExpanded} onChange={onAccordionChange(item.id)}
+                ref={restoreAnchorRef}
+                expanded={!isDragging && isExpanded} onChange={handlers.expandedChange}
                 sx={accordionSx}
                 slotProps={{
                     transition: { unmountOnExit: true },
                 }}
             >
                 <AccordionSummary
-                    ref={restoreAnchorRef}
+                    ref={headerRef}
                     runMode={item.runMode}
-                    expandIcon={<ExpandMoreIcon sx={expandIconSx} color="primary" />}
+                    expandIcon={<ExpandMoreIcon color="primary" />}
                     aria-controls={`${item.id}-content`}
                     id={`${item.id}-header`}
                     component="div"
@@ -143,8 +146,10 @@ export default function ScriptAccordion(
                         urlBlockId={parentId}
                         value={item.content}
                         language={item.type === 'css' ? 'css' : 'javascript'}
+                        isMaximized={isMaximized}
                         onChange={handlers.contentChange}
                         onFocusChange={handlers.setContentFocused}
+                        onToggleMaximized={handlers.toggleMaximized}
                     />
                 </AccordionDetails>
             </Accordion>

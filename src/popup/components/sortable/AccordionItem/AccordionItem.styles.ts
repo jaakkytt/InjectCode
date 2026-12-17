@@ -3,10 +3,13 @@ import React from 'react'
 import { SxProps, Theme } from '@mui/material'
 import MuiAccordionSummary, { accordionSummaryClasses, AccordionSummaryProps } from '@mui/material/AccordionSummary'
 
+import { narrowPopupSidePaddingSx } from '../../../styles/popupMedia'
+
 export const accordionStyle: React.CSSProperties = { flex: 1 }
 
 export const headerRowSx: SxProps<Theme> = {
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
     width: '100%',
     margin: '0 8px 0 0',
@@ -28,4 +31,5 @@ export const AccordionSummary = styled((props: AccordionSummaryProps) =>
     [`& .${accordionSummaryClasses.content}.${accordionSummaryClasses.expanded}`]: {
         margin: '10px 0',
     },
+    ...narrowPopupSidePaddingSx,
 }))

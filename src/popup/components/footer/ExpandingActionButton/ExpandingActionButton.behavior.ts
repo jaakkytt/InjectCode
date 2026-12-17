@@ -1,4 +1,8 @@
+import { PopperPlacementType } from '@mui/material/Popper'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { useEffect, useRef, useState } from 'react'
+
+import { NARROW_POPUP_MEDIA } from '../../../styles/popupMedia'
 
 const CLOSE_DELAY_MS = 500
 
@@ -7,6 +11,9 @@ export function useExpandingActionButtonBehavior() {
     const [isUrlOpen, setUrlOpen] = useState(false)
     const [isJsOpen, setJsOpen] = useState(false)
     const [isCssOpen, setCssOpen] = useState(false)
+
+    const isNarrowPopup = useMediaQuery(NARROW_POPUP_MEDIA)
+    const actionsPlacement: PopperPlacementType = isNarrowPopup ? 'top-end' : 'left'
 
     const anchorRef = useRef<HTMLDivElement>(null)
     const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -50,6 +57,7 @@ export function useExpandingActionButtonBehavior() {
         isUrlOpen,
         isJsOpen,
         isCssOpen,
+        actionsPlacement,
         anchorRef,
         handlers: {
             clickAway,

@@ -13,8 +13,8 @@ import {
 } from '@mui/material'
 
 import { MATCH_PATTERN_DOCS } from '../../../../shared/constants'
+import { popupDialogSx } from '../../../styles/popupDialog'
 import { useNewUrlDialogBehavior } from './NewUrlDialog.behavior'
-import { dialogSx } from './NewUrlDialog.styles'
 import { Props } from './NewUrlDialog.types'
 
 const NewUrlDialog = ({ isOpen, onClose }: Props) => {
@@ -27,7 +27,7 @@ const NewUrlDialog = ({ isOpen, onClose }: Props) => {
             maxWidth={'md'}
             fullWidth={true}
             disableScrollLock={true}
-            sx={dialogSx}
+            sx={popupDialogSx}
         >
             <DialogTitle>New URL Match Pattern</DialogTitle>
             <DialogContent>

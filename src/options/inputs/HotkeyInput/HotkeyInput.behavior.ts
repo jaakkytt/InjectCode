@@ -3,8 +3,10 @@ import { formatHotkey, getKeysFromEvent, isModifierKey, normalizeKey } from 'pri
 
 import { useEditorSettings } from '../../providers/EditorSettingsProvider'
 import { Props } from './HotkeyInput.types'
+import { DEFAULT_EDITOR_HOTKEYS, NO_HOTKEY } from '../../../shared/service/settings/editorSettings'
 
 const CANCEL_KEY = normalizeKey('escape')
+const RESET_KEYS = [normalizeKey('backspace'), normalizeKey('delete')]
 const PENDING_KEY = '…'
 
 export function useHotkeyInputBehavior({ command }: Props) {
@@ -16,7 +18,11 @@ export function useHotkeyInputBehavior({ command }: Props) {
             return ''
         }
 
-        return formatHotkey(heldModifiers ? `${heldModifiers}+${PENDING_KEY}` : settings.hotkeys[command])
+        if (heldModifiers) {
+            return formatHotkey(`${heldModifiers}+${PENDING_KEY}`)
+        }
+
+        return settings.hotkeys[command] === NO_HOTKEY ? '' : formatHotkey(settings.hotkeys[command])
     }
 
     function keyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -32,7 +38,9 @@ export function useHotkeyInputBehavior({ command }: Props) {
         event.preventDefault()
 
         const [hotkey] = getKeysFromEvent(event.nativeEvent)
-        if (hotkey !== CANCEL_KEY) {
+        if (RESET_KEYS.includes(hotkey)) {
+            changeHotkey(command, DEFAULT_EDITOR_HOTKEYS[command])
+        } else if (hotkey !== CANCEL_KEY) {
             changeHotkey(command, hotkey)
         }
 

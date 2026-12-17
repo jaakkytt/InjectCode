@@ -1,14 +1,12 @@
 import React from 'react'
-import { SxProps, Theme } from '@mui/material'
 
+export { titleValueSx } from '../AccordionTitle/AccordionTitle.styles'
 export {
     AccordionSummary,
     TypeIconOverlay,
     headerRowSx,
     dragHandleButtonStyle,
 } from '../ScriptAccordion/ScriptAccordion.styles'
-
-export const titleSx: SxProps<Theme> = { flexGrow: 1, textWrap: 'auto' }
 
 export function rootStyle(isDragging: boolean | undefined): React.CSSProperties {
     return { opacity: isDragging ? 0.5 : 1 }

@@ -10,6 +10,7 @@ const HotkeyInput = ({ command }: Props) => {
     return (
         <TextField
             size="small"
+            placeholder="Not set"
             value={value}
             disabled={isDisabled}
             onBlur={handlers.blur}

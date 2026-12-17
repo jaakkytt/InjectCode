@@ -11,13 +11,13 @@ import TintedScopeButton from './TintedScopeButton'
 import { leftStackSx, pageScrollPadding, rootStackSx, runAllButtonSx, scopeStackSx } from './Footer.styles'
 
 const Footer = () => {
-    const { scope, play, isPinned, handlers } = useFooterBehavior()
+    const { scope, play, isPinned, footerRef, footerHeight, handlers } = useFooterBehavior()
 
     return (
         <>
-            <GlobalStyles styles={pageScrollPadding(isPinned)} />
-            <Stack direction="row" spacing={1} sx={rootStackSx(isPinned)}>
-                <Stack direction="row" spacing={2} sx={leftStackSx}>
+            <GlobalStyles styles={pageScrollPadding(isPinned, footerHeight)} />
+            <Stack direction="row" ref={footerRef} sx={rootStackSx(isPinned)}>
+                <Stack direction="row" sx={leftStackSx}>
                     <TutorialTooltip
                         title=""
                         disabledTitle="No enabled scripts under any URL"

@@ -4,6 +4,8 @@ import { requireContext } from '../../shared/lib/requireContext'
 import { useInteractions } from './InteractionsProvider'
 import {
     AccordionState,
+    maximizedCodeBlockOf,
+    withCodeBlockMaximized,
     withCodeBlockOpen,
     withUrlBlockOpen,
     withUrlBlockRenamed,
@@ -11,12 +13,14 @@ import {
 
 export interface AccordionSnapshot {
     openCodeBlock: string | null
+    maximizedCodeBlock: string | null
     closedUrlBlocks: ReadonlySet<string>
 }
 
 interface AccordionDispatch {
     setUrlBlockOpen(urlBlockId: string, isOpen: boolean): void
     setCodeBlockOpen(scriptId: string, urlBlockId: string, isOpen: boolean): void
+    setCodeBlockMaximized(scriptId: string, isMaximized: boolean): void
     renameUrlBlock(oldId: string, newId: string): void
 }
 
@@ -34,6 +38,7 @@ export function AccordionStateProvider({ initialState, children }: Props) {
 
     const snapshot = useMemo<AccordionSnapshot>(() => ({
         openCodeBlock: state.openCodeBlock,
+        maximizedCodeBlock: maximizedCodeBlockOf(state),
         closedUrlBlocks: new Set(state.closedUrlBlocks),
     }), [state])
 
@@ -46,6 +51,11 @@ export function AccordionStateProvider({ initialState, children }: Props) {
         setCodeBlockOpen: (scriptId: string, urlBlockId: string, isOpen: boolean) => {
             setState(current => withCodeBlockOpen(current, scriptId, isOpen))
             interactions.publish({ kind: 'codeBlockToggled', scriptId, urlBlockId, isOpen })
+        },
+
+        setCodeBlockMaximized: (scriptId: string, isMaximized: boolean) => {
+            setState(current => withCodeBlockMaximized(current, scriptId, isMaximized))
+            interactions.publish({ kind: 'codeBlockMaximizeToggled', scriptId, isMaximized })
         },
 
         renameUrlBlock: (oldId: string, newId: string) => {

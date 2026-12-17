@@ -1,5 +1,92 @@
-body {
-    min-width: 620px;
-    max-width: 620px;
-    min-height: 500px
+html {
+    scrollbar-width: none;
+}
+
+html, body {
+    margin: 0;
+    width: var(--requested-popup-width);
+    height: var(--requested-popup-height);
+    overflow: hidden;
+}
+
+#root {
+    position: fixed;
+    inset: 0;
+    overflow-y: scroll;
+    overflow-x: auto;
+}
+
+#root:has([data-maximized]) :not(
+    :has([data-maximized]),
+    [data-maximized],
+    [data-maximized] *,
+    .MuiSnackbar-root,
+    .MuiSnackbar-root *
+) {
+    display: none;
+}
+
+#root:has([data-maximized]),
+#root :has([data-maximized]),
+#root [data-maximized],
+#root [data-maximized] :has(.prism-code-editor) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    margin: 0;
+}
+
+#root :has([data-maximized]) {
+    padding: 0;
+    border: 0;
+}
+
+#root [data-maximized] {
+    min-width: max-content;
+}
+
+#root [data-maximized] .MuiCollapse-root {
+    height: auto !important;
+    overflow: visible;
+}
+
+#root [data-maximized] .MuiAccordionDetails-root {
+    padding: 0;
+}
+
+#root:has([data-maximized]) {
+    --maximized-header-height: var(--code-block-header-height, 0px);
+    container-type: inline-size;
+    scroll-padding: calc(var(--maximized-header-height) + 2ch) 2ch 2ch var(--editor-scroll-padding-left, 0px);
+}
+
+#root:has([data-maximized] .prism-search) {
+    scroll-padding-top: calc(var(--maximized-header-height) + 64px);
+}
+
+#root [data-maximized] .MuiAccordion-heading {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100cqw;
+    z-index: 1;
+    background: inherit;
+}
+
+@media (height < 300px) {
+    #root:has([data-maximized]) {
+        --maximized-header-height: 0px;
+    }
+
+    #root [data-maximized] .MuiAccordion-heading {
+        top: auto;
+    }
+}
+
+#root [data-maximized] .MuiAccordionSummary-root {
+    cursor: default;
+}
+
+#root [data-maximized] .MuiAccordionSummary-expandIconWrapper {
+    display: none;
 }

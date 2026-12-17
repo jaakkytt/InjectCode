@@ -1,17 +1,22 @@
-import React, { useState } from 'react'
+import React, { useRef } from 'react'
 
-import { isBarPinned } from '../../../shared/service/settings/pinnedBars'
+import { useElementHeight } from '../../hooks/useElementHeight'
+import { useIsBarPinned } from '../../hooks/useIsBarPinned'
 import { TabIndex } from '../../types'
 import { useView, useViewDispatch } from '../../providers/ViewProvider'
 
 export function useUrlTabsBehavior() {
     const view = useView()
     const { selectView } = useViewDispatch()
-    const [isHeaderPinned] = useState(() => isBarPinned('header'))
+    const isHeaderPinned = useIsBarPinned('header')
+    const headerRef = useRef<HTMLElement>(null)
+    const headerHeight = useElementHeight(headerRef)
 
     return {
         tabIndex: view,
         isHeaderPinned,
+        headerRef,
+        headerHeight,
         handlers: {
             change: (_event: React.SyntheticEvent, newValue: TabIndex) => selectView(newValue),
             settingsClick: (e: React.MouseEvent) => {

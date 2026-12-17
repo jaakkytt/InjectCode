@@ -118,6 +118,7 @@ function isAccordionState(value: unknown): value is AccordionState {
         && (value.openCodeBlock === null || typeof value.openCodeBlock === 'string')
         && Array.isArray(value.closedUrlBlocks)
         && value.closedUrlBlocks.every(id => typeof id === 'string')
+        && (value.isOpenCodeBlockMaximized === undefined || value.isOpenCodeBlockMaximized === true)
 }
 
 function isLastInteraction(value: unknown): value is LastInteraction {

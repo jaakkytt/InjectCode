@@ -16,7 +16,7 @@ import {
     dragHandleWrapperStyle,
     headerRowSx,
     rootStyle,
-    titleSx,
+    titleValueSx,
     TypeIconOverlay,
 } from './OverlayItem.styles'
 
@@ -49,7 +49,7 @@ export const OverlayItem = React.forwardRef<HTMLDivElement, Props>(
                                     <DragHandleIcon />
                                 </IconButton>
                             </Typography>
-                            <Typography component="span" sx={titleSx}>
+                            <Typography component="span" sx={titleValueSx}>
                                 {item.title}
                             </Typography>
                             <Typography component="span">

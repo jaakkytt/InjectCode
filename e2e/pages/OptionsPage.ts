@@ -2,6 +2,8 @@ import { expect, type Locator, type Page } from '@playwright/test'
 
 export type PinSetting = 'Pin header' | 'Pin footer'
 
+export type KeybindingSetting = 'Toggle comments keybinding' | 'Maximize keybinding'
+
 export class OptionsPage {
     readonly page: Page
 
@@ -13,6 +15,10 @@ export class OptionsPage {
         return this.page.getByRole('heading', { name: title, exact: true }).locator('../..').getByRole('switch')
     }
 
+    keybindingField(setting: KeybindingSetting): Locator {
+        return this.page.getByRole('heading', { name: setting, exact: true }).locator('../..').getByRole('textbox')
+    }
+
     async waitForSettings(): Promise<void> {
         await expect(this.page.getByRole('heading', { name: 'Appearance' })).toBeVisible()
     }
@@ -20,6 +26,13 @@ export class OptionsPage {
     async turnOn(setting: PinSetting): Promise<void> {
         await this.settingSwitch(setting).check()
         await expect(this.settingSwitch(setting)).toBeChecked()
+    }
+
+    async pressInKeybindingField(setting: KeybindingSetting, keys: string): Promise<void> {
+        await this.keybindingField(setting).click()
+        await expect(this.keybindingField(setting)).toBeFocused()
+        await this.page.keyboard.press(keys)
+        await expect(this.keybindingField(setting)).not.toBeFocused()
     }
 
     async close(): Promise<void> {

@@ -8,6 +8,7 @@ export interface EditorState {
     selectionStart: number
     selectionEnd: number
     scrollTop: number
+    scrollLeft: number
 }
 
 export interface HorizontalSpan {
@@ -59,12 +60,28 @@ export class PopupPage {
         return this.codeBlockBody(title).getByRole('textbox')
     }
 
-    statusIcon(title: string): Locator {
-        return this.codeBlockBody(title).locator('.MuiSvgIcon-root')
+    statusOutline(title: string): Locator {
+        return this.codeBlockBody(title).locator('fieldset')
+    }
+
+    statusNotch(title: string): Locator {
+        return this.statusOutline(title).locator('legend')
+    }
+
+    maximizeButton(title: string): Locator {
+        return this.codeBlockBody(title).getByRole('button', { name: 'Maximize' })
+    }
+
+    restoreButton(title: string): Locator {
+        return this.codeBlockBody(title).getByRole('button', { name: 'Restore' })
     }
 
     searchBox(title: string): Locator {
         return this.codeBlockBody(title).locator('.prism-search')
+    }
+
+    firstEditorLine(title: string): Locator {
+        return this.codeBlockBody(title).locator('.pce-line').first()
     }
 
     editorFrame(title: string): Locator {
@@ -84,7 +101,9 @@ export class PopupPage {
     }
 
     async waitForLists(): Promise<void> {
-        await expect(this.viewTab('Currently Matching')).toBeVisible()
+        const maximizedCodeBlock = this.page.getByRole('button', { name: 'Restore' })
+
+        await expect(this.viewTab('Currently Matching').or(maximizedCodeBlock)).toBeVisible()
     }
 
     async selectView(name: ViewName): Promise<void> {
@@ -104,6 +123,16 @@ export class PopupPage {
         await this.settleLayout()
     }
 
+    async maximize(title: string): Promise<void> {
+        await this.maximizeButton(title).click()
+        await expect(this.restoreButton(title)).toBeVisible()
+    }
+
+    async restoreList(title: string): Promise<void> {
+        await this.clickWithoutScrolling(this.restoreButton(title))
+        await expect(this.maximizeButton(title)).toBeVisible()
+    }
+
     async toggleUrlBlock(pattern: string, expanded: boolean): Promise<void> {
         await this.urlBlockHeader(pattern).click()
         await expect(this.urlBlockHeader(pattern)).toHaveAttribute('aria-expanded', String(expanded))
@@ -120,10 +149,6 @@ export class PopupPage {
         await this.codeBlockEditor(title).click()
         await this.page.keyboard.press('Control+f')
         await expect(this.searchBox(title)).toBeVisible()
-    }
-
-    async waitForStatusIconFade(title: string): Promise<void> {
-        await expect(this.statusIcon(title)).toHaveCount(1)
     }
 
     async createUrlBlock(pattern: string): Promise<void> {
@@ -215,6 +240,7 @@ export class PopupPage {
                 selectionStart: textarea.selectionStart,
                 selectionEnd: textarea.selectionEnd,
                 scrollTop: container.scrollTop,
+                scrollLeft: container.scrollLeft,
             }
         })
     }
@@ -227,8 +253,26 @@ export class PopupPage {
         })
     }
 
+    async editorSidewaysOverflow(title: string): Promise<number> {
+        return this.codeBlockBody(title)
+            .locator('.prism-code-editor')
+            .evaluate((container: HTMLElement) => container.scrollWidth - container.clientWidth)
+    }
+
+    async pageSidewaysOverflow(): Promise<number> {
+        return this.page.evaluate(() => {
+            const root = document.getElementById('root')!
+
+            return root.scrollWidth - root.clientWidth
+        })
+    }
+
     async editorBorderColor(title: string): Promise<string> {
-        return this.editorFrame(title).evaluate(frame => getComputedStyle(frame).borderTopColor)
+        return this.statusOutline(title).evaluate(outline => getComputedStyle(outline).borderTopColor)
+    }
+
+    async statusNotchWidth(title: string): Promise<number> {
+        return (await boxOf(this.statusNotch(title))).width
     }
 
     async horizontalSpan(locator: Locator): Promise<HorizontalSpan> {
@@ -252,18 +296,52 @@ export class PopupPage {
             }), scrollTop)
     }
 
+    async scrollEditorSideways(title: string, scrollLeft: number): Promise<void> {
+        await this.codeBlockBody(title)
+            .locator('.prism-code-editor')
+            .evaluate((container, left) => new Promise<void>(resolve => {
+                container.addEventListener('scroll', () => resolve(), { once: true })
+                container.scrollLeft = left
+            }), scrollLeft)
+    }
+
     async scrollToMiddle(header: Locator): Promise<void> {
         await header.evaluate(element => element.scrollIntoView({ block: 'center' }))
         await expect.poll(() => this.pageScrollY()).toBeGreaterThan(0)
     }
 
     async scrollPage(scrollY: number): Promise<void> {
-        await this.page.evaluate(top => window.scrollTo(0, top), scrollY)
+        await this.page.evaluate(top => document.getElementById('root')!.scrollTo(0, top), scrollY)
         await expect.poll(() => this.pageScrollY()).toBeGreaterThan(0)
     }
 
+    async scrollPageSideways(scrollX: number): Promise<void> {
+        await this.page.evaluate(left => document.getElementById('root')!.scrollTo({ left }), scrollX)
+        await expect.poll(() => this.pageScrollX()).toBe(scrollX)
+    }
+
+    async pageScrollX(): Promise<number> {
+        return this.page.evaluate(() => document.getElementById('root')!.scrollLeft)
+    }
+
     async pageScrollY(): Promise<number> {
-        return this.page.evaluate(() => window.scrollY)
+        return this.page.evaluate(() => document.getElementById('root')!.scrollTop)
+    }
+
+    async pageScrollPadding(): Promise<{ top: number, bottom: number }> {
+        return this.page.evaluate(() => {
+            const style = getComputedStyle(document.getElementById('root')!)
+
+            return { top: parseFloat(style.scrollPaddingTop) || 0, bottom: parseFloat(style.scrollPaddingBottom) || 0 }
+        })
+    }
+
+    async pageBackgroundImage(): Promise<string> {
+        return this.page.evaluate(() => getComputedStyle(document.body).backgroundImage)
+    }
+
+    async viewportHeight(): Promise<number> {
+        return this.page.evaluate(() => window.innerHeight)
     }
 
     async close(): Promise<void> {
@@ -272,9 +350,15 @@ export class PopupPage {
 
     private async settleLayout(): Promise<void> {
         await this.page.waitForFunction(() => new Promise(resolve => {
-            const height = document.documentElement.scrollHeight
-            setTimeout(() => resolve(document.documentElement.scrollHeight === height), 100)
+            const height = document.getElementById('root')!.scrollHeight
+            setTimeout(() => resolve(document.getElementById('root')!.scrollHeight === height), 100)
         }))
+    }
+
+    private async clickWithoutScrolling(locator: Locator): Promise<void> {
+        const { x, y } = await centerOf(locator)
+
+        await this.page.mouse.click(x, y)
     }
 
     private async openActionMenu(): Promise<void> {

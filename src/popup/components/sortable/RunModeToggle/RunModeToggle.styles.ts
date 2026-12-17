@@ -7,7 +7,7 @@ import { ScriptRunMode } from '../../../../shared/types'
 export const iconSx: SxProps<Theme> = { fontSize: 15 }
 
 export const tooltipSlotProps: TooltipProps['slotProps'] = {
-    tooltip: { sx: { whiteSpace: 'nowrap' } },
+    tooltip: { sx: { maxWidth: 'none' } },
 }
 
 export const Root = styled('div')({

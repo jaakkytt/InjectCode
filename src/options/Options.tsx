@@ -263,7 +263,8 @@ const Options = () => (
                         </SectionHeading>
                         <SectionText>
                             To change keybindings, click the field and press the new key combination, or press{' '}
-                            <kbd>Escape</kbd> to keep the current one.<br/>
+                            <kbd>Escape</kbd> to keep the current one. <kbd>Backspace</kbd> or <kbd>Delete</kbd>{' '}
+                            puts a keybinding back to its default.<br/>
                             <kbd>Shift</kbd> <b>is not</b> saved with punctuation keys.
                         </SectionText>
                         <EditorSettingsProvider>
@@ -274,6 +275,17 @@ const Options = () => (
                                         <SettingTitle>Toggle comments keybinding</SettingTitle>
                                         <SettingText>
                                             Comments out the selected lines, or removes their comments.
+                                        </SettingText>
+                                    </div>
+                                </Setting>
+
+                                <Setting>
+                                    <HotkeyInput command="toggleMaximize" />
+                                    <div>
+                                        <SettingTitle>Maximize keybinding</SettingTitle>
+                                        <SettingText>
+                                            Lets the script you are editing fill the popup, or brings the list back.
+                                            Not set by default.
                                         </SettingText>
                                     </div>
                                 </Setting>
