@@ -1,6 +1,6 @@
 {
     "name": "injectcode",
-    "version": "2.1.0-rc1",
+    "version": "2.1.0-rc2",
     "packageManager": "pnpm@12.23.0",
     "scripts": {
         "build": "webpack --mode production",

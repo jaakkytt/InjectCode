@@ -30,6 +30,7 @@ export default function WarningTooltip({ warning = false, ...props }: Props) {
             {...props}
             title="Edit will downgrade to Active"
             open={warning && !timedOut}
+            slotProps={{ popper: { disablePortal: true } }}
             disableHoverListener
             disableFocusListener
             disableTouchListener

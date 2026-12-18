@@ -121,14 +121,12 @@ export default function ScriptAccordion(
                                 </TutorialTooltip>
                             </Typography>
                         )}
-                        <Typography component="span">
-                            <RunModeToggle
-                                mode={item.runMode}
-                                onModeChange={handlers.runModeChange}
-                                warning={contentFocused && item.runMode === 'always'}
-                                isInShared={parentId === SHARED_CODE}
-                            />
-                        </Typography>
+                        <RunModeToggle
+                            mode={item.runMode}
+                            onModeChange={handlers.runModeChange}
+                            warning={contentFocused && item.runMode === 'always'}
+                            isInShared={parentId === SHARED_CODE}
+                        />
                         <Typography
                             component="span"
                             onClick={handlers.stopClickPropagation}
