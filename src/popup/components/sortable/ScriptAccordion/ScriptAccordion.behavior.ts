@@ -40,6 +40,7 @@ export function useScriptAccordionBehavior({ item, parentId, onAccordionChange }
         restoreAnchorRef,
         headerRef,
         isMaximized: maximize.isMaximized,
+        isLeavingMaximized: maximize.isLeavingMaximized,
         handlers: {
             expandedChange: maximize.isMaximized ? undefined : onAccordionChange(item.id),
             setContentFocused,

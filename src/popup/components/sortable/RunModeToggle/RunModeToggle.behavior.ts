@@ -1,7 +1,7 @@
 import AdsClickIcon from '@mui/icons-material/AdsClick'
 import BoltIcon from '@mui/icons-material/Bolt'
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew'
-import React, { useState } from 'react'
+import React from 'react'
 
 import { ScriptRunMode } from '../../../../shared/types'
 import { Props } from './RunModeToggle.types'
@@ -20,10 +20,7 @@ const SHARED_LABEL: Record<ScriptRunMode, string> = {
     always: 'Always on - also runs with a URL\'s Always on scripts',
 }
 
-const EDIT_DOWNGRADE_WARNING = 'Edit will downgrade to Active'
-
-export function useRunModeToggleBehavior({ mode, onModeChange, warning, isInShared }: Props) {
-    const [hoverOpen, setHoverOpen] = useState(false)
+export function useRunModeToggleBehavior({ mode, onModeChange, isInShared }: Omit<Props, 'warning'>) {
     const label = isInShared ? SHARED_LABEL : LABEL
 
     function nextMode(): ScriptRunMode {
@@ -32,11 +29,8 @@ export function useRunModeToggleBehavior({ mode, onModeChange, warning, isInShar
 
     return {
         Icon: ICON[mode],
-        tooltipTitle: warning ? EDIT_DOWNGRADE_WARNING : label[mode],
-        tooltipOpen: warning || hoverOpen,
+        tooltipTitle: label[mode],
         handlers: {
-            closeTooltip: () => setHoverOpen(false),
-            openTooltip: () => setHoverOpen(true),
             click: (e: React.MouseEvent) => {
                 e.stopPropagation()
                 onModeChange(nextMode())

@@ -7,6 +7,7 @@ import { ScriptRunMode } from '../../../../shared/types'
 export const iconSx: SxProps<Theme> = { fontSize: 15 }
 
 export const tooltipSlotProps: TooltipProps['slotProps'] = {
+    popper: { sx: { zIndex: (theme) => theme.zIndex.tooltip + 1 } },
     tooltip: { sx: { maxWidth: 'none' } },
 }
 

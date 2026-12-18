@@ -1,4 +1,4 @@
-import { RefObject, useCallback, useLayoutEffect, useRef } from 'react'
+import { RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { popupScroller } from '../service/popupSize'
 import { useAccordionState, useAccordionStateDispatch } from '../providers/AccordionStateProvider'
@@ -19,6 +19,14 @@ export function useCodeBlockMaximize(
     const { maximizedCodeBlock } = useAccordionState()
     const { setCodeBlockMaximized } = useAccordionStateDispatch()
     const isMaximized = maximizedCodeBlock === scriptId
+
+    const [previousIsMaximized, setPreviousIsMaximized] = useState(isMaximized)
+    const [isLeavingMaximized, setIsLeavingMaximized] = useState(false)
+
+    if (previousIsMaximized !== isMaximized) {
+        setPreviousIsMaximized(isMaximized)
+        setIsLeavingMaximized(!isMaximized)
+    }
 
     const wasMaximizedRef = useRef(isMaximized)
     const listScrollTopRef = useRef<number | null>(null)
@@ -91,6 +99,18 @@ export function useCodeBlockMaximize(
         }
     }, [isMaximized, headerRef])
 
+    useEffect(() => {
+        if (!isLeavingMaximized) {
+            return
+        }
+
+        let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => setIsLeavingMaximized(false))
+        })
+
+        return () => cancelAnimationFrame(frame)
+    }, [isLeavingMaximized])
+
     const toggle = useCallback(() => {
         const scriptScroller = isMaximized ? popupScroller() : editorOf(codeBlockRef.current)
 
@@ -114,7 +134,7 @@ export function useCodeBlockMaximize(
         toggle()
     }, [isMaximized, toggle])
 
-    return { isMaximized, toggle, leaveThen }
+    return { isMaximized, isLeavingMaximized, toggle, leaveThen }
 }
 
 function editorOf(codeBlock: HTMLElement | null): HTMLElement | null {

@@ -14,13 +14,14 @@ import { Props } from './UrlTabs.types'
 import { headerPosition, headerSx, pageStyles } from './UrlTabs.styles'
 
 const UrlTabs = ({ curren, all, currentFooter, allFooter }: Props) => {
-    const { tabIndex, isHeaderPinned, headerRef, headerHeight, handlers } = useUrlTabsBehavior()
+    const { tabIndex, isHeaderPinned, headerRef, headerHeight, headerVisibility, handlers } = useUrlTabsBehavior()
 
     return (
         <>
             <GlobalStyles styles={pageStyles(isHeaderPinned, headerHeight)} />
             <AppBar ref={headerRef} position={headerPosition(isHeaderPinned)} sx={headerSx(isHeaderPinned)}>
                 <Tabs
+                    key={headerVisibility}
                     value={tabIndex}
                     onChange={handlers.change}
                     aria-label="URL tabs"

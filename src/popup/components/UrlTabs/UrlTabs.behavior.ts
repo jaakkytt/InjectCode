@@ -17,6 +17,7 @@ export function useUrlTabsBehavior() {
         isHeaderPinned,
         headerRef,
         headerHeight,
+        headerVisibility: headerHeight > 0 ? 'shown' : 'hidden',
         handlers: {
             change: (_event: React.SyntheticEvent, newValue: TabIndex) => selectView(newValue),
             settingsClick: (e: React.MouseEvent) => {

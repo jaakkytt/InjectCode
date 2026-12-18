@@ -5,7 +5,10 @@ import MuiAccordionSummary, { accordionSummaryClasses, AccordionSummaryProps } f
 
 import { narrowPopupSidePaddingSx } from '../../../styles/popupMedia'
 
-export const accordionStyle: React.CSSProperties = { flex: 1 }
+export const accordionSx: SxProps<Theme> = {
+    flex: 1,
+    '&.Mui-expanded': { margin: '8px 0' },
+}
 
 export const headerRowSx: SxProps<Theme> = {
     display: 'flex',

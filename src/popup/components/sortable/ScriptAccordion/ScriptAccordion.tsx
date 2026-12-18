@@ -45,6 +45,7 @@ export default function ScriptAccordion(
         restoreAnchorRef,
         headerRef,
         isMaximized,
+        isLeavingMaximized,
         handlers,
     } = useScriptAccordionBehavior({ item, parentId, onAccordionChange })
 
@@ -55,6 +56,7 @@ export default function ScriptAccordion(
             ref={setNodeRef}
             style={rootStyle(transform, transition, isDragging)}
             data-maximized={isMaximized || undefined}
+            data-leaving-maximized={isLeavingMaximized || undefined}
         >
             <Accordion
                 ref={restoreAnchorRef}

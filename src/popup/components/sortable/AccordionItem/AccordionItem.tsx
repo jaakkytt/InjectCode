@@ -16,7 +16,7 @@ import Container from '../Container'
 import { useAccordionItemBehavior } from './AccordionItem.behavior'
 import { Props } from './AccordionItem.types'
 import {
-    accordionStyle,
+    accordionSx,
     AccordionSummary,
     detailsSx,
     headerRowSx,
@@ -41,7 +41,7 @@ export default function AccordionItem({
     })
 
     return (
-        <Accordion defaultExpanded expanded={isExpanded} onChange={onParentChange} style={accordionStyle}>
+        <Accordion defaultExpanded expanded={isExpanded} onChange={onParentChange} sx={accordionSx}>
             <AccordionSummary ref={restoreAnchorRef} component="div" expandIcon={<ExpandMoreIcon />}>
                 <Box sx={headerRowSx}>
                     <AccordionTitle

@@ -18,7 +18,7 @@ export default function TabPanel({ children, value, index, ...other }: Props) {
             aria-labelledby={`tab-${index}`}
             {...other}
         >
-            {value === index && <Box sx={{ p: 1 }}>{children}</Box>}
+            {value === index && <Box sx={{ px: 1, pb: 1 }}>{children}</Box>}
         </div>
     )
 }

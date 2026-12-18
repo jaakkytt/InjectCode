@@ -41,6 +41,10 @@ html, body {
     border: 0;
 }
 
+#root .MuiAccordion-root:has([data-maximized], [data-leaving-maximized]) {
+    transition: none;
+}
+
 #root [data-maximized] {
     min-width: max-content;
 }
