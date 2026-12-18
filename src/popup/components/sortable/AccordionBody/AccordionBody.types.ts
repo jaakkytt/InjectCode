@@ -7,6 +7,8 @@ export interface Props {
     urlBlockId: string
     value: string
     language: ScriptLanguage
+    isMaximized: boolean
     onChange: (newValue: string) => void
     onFocusChange?: (focused: boolean) => void
+    onToggleMaximized: () => void
 }

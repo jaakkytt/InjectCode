@@ -1,4 +1,5 @@
 import { readViewRestoreMode } from '../../../shared/service/settings/viewRestoreMode'
+import { popupScroller } from '../popupSize'
 import { LOCAL_STORAGE_VIEW_RESTORE, SESSION_STORAGE_BROWSER_SESSION_ID } from '../../../shared/constants'
 import { BrowserTabLocation, ViewRestoreCache } from './viewRestore.types'
 import { ViewRestoreController, ViewRestoreEnvironment } from './viewRestoreController'
@@ -29,7 +30,7 @@ export const browserEnvironment: ViewRestoreEnvironment = {
     requestFrame: (callback) => requestAnimationFrame(callback),
     afterCurrentTask: (callback) => setTimeout(callback),
     popupHasFocus: () => document.hasFocus(),
-    scrollPageBy: (deltaY) => window.scrollBy(0, deltaY),
+    scrollPageBy: (deltaY) => popupScroller()?.scrollBy(0, deltaY),
 }
 
 export function openBrowserViewRestoreStore(location: BrowserTabLocation) {

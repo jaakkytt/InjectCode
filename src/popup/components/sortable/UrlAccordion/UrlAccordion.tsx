@@ -4,10 +4,19 @@ import { DndContext, DragOverlay, rectIntersection } from '@dnd-kit/core'
 import { SHARED_CODE } from '../../../../shared/constants'
 import AccordionItem from '../AccordionItem'
 import { OverlayItem } from '../OverlayItem'
+import NoUrlBlockHint from './NoUrlBlockHint'
 import { useUrlAccordionBehavior } from './UrlAccordion.behavior'
 
 export default function UrlAccordion() {
-    const { items, activeItem, expanded, closedUrlBlocks, sensors, dropAnimation, handlers } = useUrlAccordionBehavior()
+    const {
+        items,
+        activeItem,
+        expanded,
+        closedUrlBlocks,
+        sensors,
+        dropAnimation,
+        handlers,
+    } = useUrlAccordionBehavior()
 
     return (
         <DndContext
@@ -34,6 +43,8 @@ export default function UrlAccordion() {
                     />
                 ))}
             </div>
+
+            {Object.keys(items).length < 2 && <NoUrlBlockHint />}
 
             <DragOverlay dropAnimation={dropAnimation}>
                 {activeItem ? (

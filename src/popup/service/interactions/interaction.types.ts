@@ -9,6 +9,7 @@ export type Interaction =
     | { kind: 'urlBlockCreated'; urlBlockId: string }
     | { kind: 'urlBlockPicked'; urlBlockId: string }
     | { kind: 'codeBlockToggled'; scriptId: string; urlBlockId: string; isOpen: boolean }
+    | { kind: 'codeBlockMaximizeToggled'; scriptId: string; isMaximized: boolean }
     | { kind: 'codeBlockCreated'; scriptId: string; urlBlockId: string }
     | { kind: 'codeBlockDragged'; scriptId: string; urlBlockId: string }
     | { kind: 'editorFocused'; scriptId: string; urlBlockId: string; selection: InputSelection }

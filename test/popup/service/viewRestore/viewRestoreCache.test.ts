@@ -38,6 +38,14 @@ describe('parseViewRestoreCache', () => {
         expect(parseViewRestoreCache('nope', 'sameHost', SESSION).entries).toEqual([])
     })
 
+    it('keeps a maximized code block and still reads state saved without the flag', () => {
+        const maximized = { ...LAST_USED.accordions, isOpenCodeBlockMaximized: true }
+        const raw = { mode: 'sameHost', sessionId: SESSION, lastUsed: { ...LAST_USED, accordions: maximized } }
+
+        expect(parseViewRestoreCache(raw, 'sameHost', SESSION).lastUsed.accordions).toEqual(maximized)
+        expect(parseViewRestoreCache({ ...raw, lastUsed: LAST_USED }, 'sameHost', SESSION).lastUsed).toEqual(LAST_USED)
+    })
+
     it('keeps editor scrolls when the mode and session change', () => {
         const editorScrolls = [{ scriptId: 'js-1', scrollTop: 120 }]
         const entries = [entry('host:a')]

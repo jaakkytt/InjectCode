@@ -12,7 +12,8 @@ describe('readEditorSettings', () => {
     })
 
     it('keeps stored values', async () => {
-        const stored = { tabSize: 4, insertSpaces: false, hotkeys: { toggleComment: '3+k' } }
+        const hotkeys = { toggleComment: '3+k', toggleMaximize: '2+m' }
+        const stored = { tabSize: 4, insertSpaces: false, hotkeys }
         getValue.mockResolvedValue(stored)
 
         expect(await readEditorSettings()).toEqual(stored)
@@ -22,6 +23,12 @@ describe('readEditorSettings', () => {
         getValue.mockResolvedValue({ tabSize: 3, insertSpaces: false, hotkeys: { toggleComment: '' } })
 
         expect(await readEditorSettings()).toEqual({ ...DEFAULT_EDITOR_SETTINGS, insertSpaces: false })
+    })
+
+    it('reads settings saved before maximize existed as having no maximize hotkey', async () => {
+        getValue.mockResolvedValue({ tabSize: 4, insertSpaces: true, hotkeys: { toggleComment: '3+k' } })
+
+        expect((await readEditorSettings()).hotkeys).toEqual({ toggleComment: '3+k', toggleMaximize: '' })
     })
 
     it('falls back to all defaults when nothing usable is stored', async () => {

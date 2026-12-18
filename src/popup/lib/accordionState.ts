@@ -1,6 +1,7 @@
 export interface AccordionState {
     openCodeBlock: string | null
     closedUrlBlocks: string[]
+    isOpenCodeBlockMaximized?: true
 }
 
 export function withUrlBlockOpen(state: AccordionState, urlBlockId: string, isOpen: boolean): AccordionState {
@@ -14,7 +15,17 @@ export function withUrlBlockOpen(state: AccordionState, urlBlockId: string, isOp
 }
 
 export function withCodeBlockOpen(state: AccordionState, scriptId: string, isOpen: boolean): AccordionState {
-    return { ...state, openCodeBlock: isOpen ? scriptId : null }
+    return { ...state, openCodeBlock: isOpen ? scriptId : null, isOpenCodeBlockMaximized: undefined }
+}
+
+export function withCodeBlockMaximized(state: AccordionState, scriptId: string, isMaximized: boolean): AccordionState {
+    const opened = withCodeBlockOpen(state, scriptId, true)
+
+    return isMaximized ? { ...opened, isOpenCodeBlockMaximized: true } : opened
+}
+
+export function maximizedCodeBlockOf(state: AccordionState): string | null {
+    return state.isOpenCodeBlockMaximized ? state.openCodeBlock : null
 }
 
 export function withUrlBlockRenamed(state: AccordionState, oldId: string, newId: string): AccordionState {

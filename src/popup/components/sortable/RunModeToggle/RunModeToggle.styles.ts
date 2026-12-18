@@ -7,7 +7,8 @@ import { ScriptRunMode } from '../../../../shared/types'
 export const iconSx: SxProps<Theme> = { fontSize: 15 }
 
 export const tooltipSlotProps: TooltipProps['slotProps'] = {
-    tooltip: { sx: { whiteSpace: 'nowrap' } },
+    popper: { sx: { zIndex: (theme) => theme.zIndex.tooltip + 1 } },
+    tooltip: { sx: { maxWidth: 'none' } },
 }
 
 export const Root = styled('div')({

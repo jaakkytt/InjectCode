@@ -14,9 +14,9 @@ import {
     TextField,
 } from '@mui/material'
 
+import { popupDialogSx } from '../../../styles/popupDialog'
 import { useNewScriptDialogBehavior } from './NewScriptDialog.behavior'
 import { Props } from './NewScriptDialog.types'
-import { dialogSx, formControlSx } from './NewScriptDialog.styles'
 
 const NewScriptDialog = ({ isOpen, scriptType, onClose }: Props) => {
     const {
@@ -35,7 +35,7 @@ const NewScriptDialog = ({ isOpen, scriptType, onClose }: Props) => {
             maxWidth={'md'}
             fullWidth={true}
             disableScrollLock={true}
-            sx={dialogSx}
+            sx={popupDialogSx}
         >
             <DialogTitle>New {scriptType.toUpperCase()} {scriptType === 'js' ? 'Script' : 'Style'}</DialogTitle>
             <DialogContent>
@@ -54,7 +54,7 @@ const NewScriptDialog = ({ isOpen, scriptType, onClose }: Props) => {
                         variant="standard"
                         error={!!error}
                     />
-                    <FormControl fullWidth variant="standard" sx={formControlSx}>
+                    <FormControl fullWidth variant="standard" sx={{ mt: 3 }}>
                         <InputLabel id="save-script-under-url">Save under URL</InputLabel>
                         <Select
                             labelId="save-script-under-url"
