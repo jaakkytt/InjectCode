@@ -13,11 +13,12 @@ import { buildKeymap } from '../../../lib/editor/keymap'
 
 export interface Props {
     hotkeys: EditorHotkeys
+    onToggleMaximized: () => void
 }
 
-export default function EditorSetup({ hotkeys }: Props) {
+export default function EditorSetup({ hotkeys, onToggleMaximized }: Props) {
     const [editor] = usePrismEditor()
-    const keymap = useMemo(() => buildKeymap(hotkeys), [hotkeys])
+    const keymap = useMemo(() => buildKeymap(hotkeys, onToggleMaximized), [hotkeys, onToggleMaximized])
 
     useBracketMatcher(editor)
     useHighlightBracketPairs(editor)

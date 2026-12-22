@@ -13,6 +13,9 @@ import { CurrentUrlProvider } from './providers/CurrentUrlProvider'
 import { EditorSettingsProvider } from './providers/EditorSettingsProvider'
 import { FeedbackProvider } from './providers/FeedbackProvider'
 import { RunScopeProvider } from './providers/RunScopeProvider'
+import { requestLargestPopupSize } from './service/popupSize'
+
+requestLargestPopupSize()
 
 const container = document.getElementById('root')!
 const root = createRoot(container)

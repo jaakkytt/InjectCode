@@ -62,6 +62,8 @@ Web Store, the options page opens and imports your version 1 scripts once, into 
 import fails, the options page shows how to copy them out of version 1's storage by hand. A copy loaded from a release
 zip is a separate extension and can't see version 1's scripts.
 
+*Shared* scripts don't run on their own. To run one, drag it under a URL. The URL `*://*/*` matches every site.
+
 Scripts that relied on the bundled jQuery or the global `InjectCode`, `openTab(url)` and `XhrMonitor` helpers need to be
 rewritten without them, so review each imported script before you enable it. See the [changelog](CHANGELOG.md) for all
 changes.

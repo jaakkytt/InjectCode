@@ -1,5 +1,6 @@
+import Fade from '@mui/material/Fade'
 import Tooltip, { TooltipProps } from '@mui/material/Tooltip'
-import React, { SyntheticEvent, useState } from 'react'
+import React, { SyntheticEvent, useEffect, useState } from 'react'
 
 import {
     areTooltipsEnabled,
@@ -7,27 +8,48 @@ import {
     isTooltipExhausted,
 } from '../../shared/service/settings/tooltipPreferences'
 
-const TutorialTooltip: React.FC<TooltipProps> = ({ children, title, onOpen, ...props }) => {
+interface Props extends Omit<TooltipProps, 'title'> { title: string, disabledTitle?: string, isChildDisabled?: boolean }
 
-    const [disabled] = useState<boolean>(() => !areTooltipsEnabled())
+const TutorialTooltip: React.FC<Props> = ({ children, title, disabledTitle, isChildDisabled, onOpen, ...props }) => {
 
-    const [exhausted] = useState<boolean>(() => isTooltipExhausted(String(title)))
+    const [tooltipsOff] = useState<boolean>(() => !areTooltipsEnabled())
+    const [exhausted] = useState<boolean>(() => isTooltipExhausted(title))
+    const [disabledTitleExhausted] = useState<boolean>(() => isTooltipExhausted(disabledTitle ?? ''))
+    const shownTitle = isChildDisabled ? disabledTitle ?? '' : title
+    const silent = tooltipsOff || !shownTitle || (isChildDisabled ? disabledTitleExhausted : exhausted)
+
+    useEffect(() => {
+        if (props.open && !silent) {
+            countTooltipShown(shownTitle)
+        }
+    }, [props.open, silent, shownTitle])
 
     const handleOpen = (event: SyntheticEvent<Element, Event>) => {
-        countTooltipShown(String(title))
+        if (!silent) {
+            countTooltipShown(shownTitle)
+        }
 
         if (onOpen) {
             onOpen(event)
         }
     }
 
-    if (disabled || exhausted) {
-        return <>{children}</>
+    const tooltipProps = { slots: { transition: Fade }, arrow: true, ...props, onOpen: handleOpen }
+
+    if (disabledTitle === undefined) {
+        return <Tooltip title={silent ? null : title} {...tooltipProps}>{children}</Tooltip>
     }
 
     return (
-        <Tooltip title={title} {...props} onOpen={handleOpen}>
-            {children}
+        <Tooltip
+            title={shownTitle}
+            {...tooltipProps}
+            disableHoverListener={silent}
+            disableFocusListener={silent}
+            disableTouchListener={silent}
+            describeChild
+        >
+            <span style={{ display: 'inline-flex' }}>{children}</span>
         </Tooltip>
     )
 }

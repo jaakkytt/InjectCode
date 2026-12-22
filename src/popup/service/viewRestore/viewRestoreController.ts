@@ -3,9 +3,9 @@ import type { InputSelection } from 'prism-react-editor'
 import { Interaction } from '../interactions/interaction.types'
 import { renameUrlBlockInEntry } from './viewRestoreCache'
 import { ViewRestoreStore } from './viewRestoreStore'
-import { withCodeBlockOpen, withUrlBlockOpen } from '../../lib/accordionState'
 import { anchorKindOf, restoreLastInteraction } from './restoreLastInteraction'
 import { createRestoreRegistry, RestoreRegistry } from './restoreRegistry'
+import { withCodeBlockMaximized, withCodeBlockOpen, withUrlBlockOpen } from '../../lib/accordionState'
 import { AnchorKind, InteractionTarget, ViewRestoreChange, ViewRestoreEntry } from './viewRestore.types'
 
 export interface ViewRestoreController {
@@ -133,6 +133,11 @@ export function createViewRestoreController(
                 const { scriptId, urlBlockId, isOpen } = interaction
                 commit({ accordions: withCodeBlockOpen(store.entry.accordions, scriptId, isOpen) })
                 recordInteraction({ kind: 'codeBlock', id: scriptId, urlBlockId })
+                break
+            }
+            case 'codeBlockMaximizeToggled': {
+                const { scriptId, isMaximized } = interaction
+                commit({ accordions: withCodeBlockMaximized(store.entry.accordions, scriptId, isMaximized) })
                 break
             }
             case 'codeBlockCreated':

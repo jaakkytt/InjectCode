@@ -3,12 +3,12 @@ import DragHandleIcon from '@mui/icons-material/DragHandle'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import JavascriptIcon from '@mui/icons-material/Javascript'
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined'
+import { IconButton } from '@mui/material'
 import Accordion from '@mui/material/Accordion'
 import AccordionDetails from '@mui/material/AccordionDetails'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import React from 'react'
-import { Fade, IconButton } from '@mui/material'
 
 import { SHARED_CODE } from '../../../../shared/constants'
 import ConfirmDeleteButton from '../../ConfirmDeleteButton'
@@ -25,7 +25,6 @@ import {
     deleteButtonWrapperSx,
     dragHandleButtonStyle,
     dragHandleWrapperStyle,
-    expandIconSx,
     headerRowSx,
     rootStyle,
     TypeIconOverlay,
@@ -44,8 +43,11 @@ export default function ScriptAccordion(
         play,
         contentFocused,
         restoreAnchorRef,
+        headerRef,
+        isMaximized,
+        isLeavingMaximized,
         handlers,
-    } = useScriptAccordionBehavior({ item, parentId })
+    } = useScriptAccordionBehavior({ item, parentId, onAccordionChange })
 
     const isExpanded = expandedPanel === item.id
 
@@ -53,18 +55,21 @@ export default function ScriptAccordion(
         <div
             ref={setNodeRef}
             style={rootStyle(transform, transition, isDragging)}
+            data-maximized={isMaximized || undefined}
+            data-leaving-maximized={isLeavingMaximized || undefined}
         >
             <Accordion
-                expanded={!isDragging && isExpanded} onChange={onAccordionChange(item.id)}
+                ref={restoreAnchorRef}
+                expanded={!isDragging && isExpanded} onChange={handlers.expandedChange}
                 sx={accordionSx}
                 slotProps={{
                     transition: { unmountOnExit: true },
                 }}
             >
                 <AccordionSummary
-                    ref={restoreAnchorRef}
+                    ref={headerRef}
                     runMode={item.runMode}
-                    expandIcon={<ExpandMoreIcon sx={expandIconSx} color="primary" />}
+                    expandIcon={<ExpandMoreIcon color="primary" />}
                     aria-controls={`${item.id}-content`}
                     id={`${item.id}-header`}
                     component="div"
@@ -99,7 +104,12 @@ export default function ScriptAccordion(
                                 component="span"
                                 onClick={handlers.stopClickPropagation}
                             >
-                                <TutorialTooltip title="Run" placement="top" slots={{ transition: Fade }} arrow>
+                                <TutorialTooltip
+                                    title="Run"
+                                    disabledTitle="Disabled. Switch it to Active to run it."
+                                    isChildDisabled={play.disabled}
+                                    placement="top"
+                                >
                                     <IconButton
                                         component="span"
                                         color="primary"
@@ -111,13 +121,12 @@ export default function ScriptAccordion(
                                 </TutorialTooltip>
                             </Typography>
                         )}
-                        <Typography component="span">
-                            <RunModeToggle
-                                mode={item.runMode}
-                                onModeChange={handlers.runModeChange}
-                                warning={contentFocused && item.runMode === 'always'}
-                            />
-                        </Typography>
+                        <RunModeToggle
+                            mode={item.runMode}
+                            onModeChange={handlers.runModeChange}
+                            warning={contentFocused && item.runMode === 'always'}
+                            isInShared={parentId === SHARED_CODE}
+                        />
                         <Typography
                             component="span"
                             onClick={handlers.stopClickPropagation}
@@ -137,8 +146,10 @@ export default function ScriptAccordion(
                         urlBlockId={parentId}
                         value={item.content}
                         language={item.type === 'css' ? 'css' : 'javascript'}
+                        isMaximized={isMaximized}
                         onChange={handlers.contentChange}
                         onFocusChange={handlers.setContentFocused}
+                        onToggleMaximized={handlers.toggleMaximized}
                     />
                 </AccordionDetails>
             </Accordion>

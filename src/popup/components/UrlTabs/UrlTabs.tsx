@@ -1,24 +1,27 @@
 import JoinFullIcon from '@mui/icons-material/JoinFull'
 import JoinLeftIcon from '@mui/icons-material/JoinLeft'
 import SettingsIcon from '@mui/icons-material/Settings'
+import GlobalStyles from '@mui/material/GlobalStyles'
 import Tab from '@mui/material/Tab'
 import Tabs from '@mui/material/Tabs'
 import React from 'react'
 import { AppBar, IconButton, Link } from '@mui/material'
 
-import './UrlTabs.css'
 import { TabIndex } from '../../types'
 import TabPanel from './TabPanel'
+import { useUrlTabsBehavior } from './UrlTabs.behavior'
 import { Props } from './UrlTabs.types'
-import { a11yProps, useUrlTabsBehavior } from './UrlTabs.behavior'
+import { headerPosition, headerSx, pageStyles } from './UrlTabs.styles'
 
 const UrlTabs = ({ curren, all, currentFooter, allFooter }: Props) => {
-    const { tabIndex, handlers } = useUrlTabsBehavior()
+    const { tabIndex, isHeaderPinned, headerRef, headerHeight, headerVisibility, handlers } = useUrlTabsBehavior()
 
     return (
         <>
-            <AppBar className="urlTabsButtons" position="static">
+            <GlobalStyles styles={pageStyles(isHeaderPinned, headerHeight)} />
+            <AppBar ref={headerRef} position={headerPosition(isHeaderPinned)} sx={headerSx(isHeaderPinned)}>
                 <Tabs
+                    key={headerVisibility}
                     value={tabIndex}
                     onChange={handlers.change}
                     aria-label="URL tabs"
@@ -30,13 +33,15 @@ const UrlTabs = ({ curren, all, currentFooter, allFooter }: Props) => {
                         label="Currently Matching"
                         icon={<JoinLeftIcon />}
                         iconPosition="start"
-                        {...a11yProps(TabIndex.Current)}
+                        id={`tab-${TabIndex.Current}`}
+                        aria-controls={`tab-panel-${TabIndex.Current}`}
                     />
                     <Tab
                         label="All Scripts"
                         icon={<JoinFullIcon />}
                         iconPosition="start"
-                        {...a11yProps(TabIndex.All)}
+                        id={`tab-${TabIndex.All}`}
+                        aria-controls={`tab-panel-${TabIndex.All}`}
                     />
                     <Link
                         href="#"

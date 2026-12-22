@@ -6,6 +6,13 @@ export const actionIconWrapperSx: SxProps<Theme> = {
 }
 
 export const titleValueSx: SxProps<Theme> = {
-    flexGrow: 1,
+    flex: '1 1 0',
+    minWidth: '4em',
     textWrap: 'auto',
+    overflowWrap: 'anywhere',
+}
+
+export const captionSx: SxProps<Theme> = {
+    marginLeft: '4px',
+    color: 'text.secondary',
 }

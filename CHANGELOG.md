@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **[#11]** Improved tooltips and guidance notes on how scripts run, Shared scripts in particular
+- **[#9]** Empty blocks show how to add a script: drag one in or use the + button
+- **[#8]** Autosave status in code blocks is shown on the editor's border instead of a cloud icon
+
+### Added
+
+- **[#12]** Code blocks can be maximized to fill the popup, with a button or an optional keybinding
+- **[#10]** Options to keep the popup's header and footer in view while its content scrolls
+
+### Fixed
+
+- **[#12]** The popup shows a single scrollbar and fits its window at every page zoom
+- **[#6]** Dragging a text selection out of a title field no longer cancels the edit
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed
@@ -52,6 +68,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - added global function openTab(url) to open a new tab within your script (avoid recursion)
 - added global XhrMonitor object for working with ajax pages
 
+[#12]: https://github.com/jaakkytt/InjectCode/issues/12
+[#11]: https://github.com/jaakkytt/InjectCode/issues/11
+[#10]: https://github.com/jaakkytt/InjectCode/issues/10
+[#9]: https://github.com/jaakkytt/InjectCode/issues/9
+[#8]: https://github.com/jaakkytt/InjectCode/issues/8
+[#6]: https://github.com/jaakkytt/InjectCode/issues/6
 [#4]: https://github.com/jaakkytt/InjectCode/issues/4
 [2.0.0]: https://github.com/jaakkytt/InjectCode/tree/v2.0.0
 [1.1.0]: https://github.com/jaakkytt/InjectCode/tree/v1.1.0

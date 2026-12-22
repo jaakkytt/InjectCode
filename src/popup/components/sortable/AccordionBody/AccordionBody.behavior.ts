@@ -6,9 +6,9 @@ import { Props, Status } from './AccordionBody.types'
 
 type EditorSource = { value: string; revision: number }
 
-export function useAccordionBodyBehavior(
-    { scriptId, urlBlockId, value, onChange, onFocusChange }: Omit<Props, 'language'>,
-) {
+type BehaviorProps = Pick<Props, 'scriptId' | 'urlBlockId' | 'value' | 'onChange' | 'onFocusChange'>
+
+export function useAccordionBodyBehavior({ scriptId, urlBlockId, value, onChange, onFocusChange }: BehaviorProps) {
 
     const [editorSource, setEditorSource] = useState<EditorSource>({ value, revision: 0 })
     const [status, setStatus] = useState<Status>('idle')

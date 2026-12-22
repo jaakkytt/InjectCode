@@ -2,11 +2,14 @@ import { STORAGE_EDITOR_SETTINGS } from '../../constants'
 import { isPlainObject } from '../../lib/isPlainObject'
 import { storage } from '../storageApi'
 
-export const EDITOR_COMMANDS = ['toggleComment'] as const
+export const EDITOR_COMMANDS = ['toggleComment', 'toggleMaximize'] as const
 export const TAB_SIZES = [2, 4, 8]
+
+export const NO_HOTKEY = ''
 
 export const DEFAULT_EDITOR_HOTKEYS: EditorHotkeys = {
     toggleComment: 'Mod+/',
+    toggleMaximize: NO_HOTKEY,
 }
 
 export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
@@ -43,7 +46,7 @@ function parseHotkeys(value: unknown): EditorHotkeys {
 
     return Object.fromEntries(EDITOR_COMMANDS.map(command => {
         const hotkey = stored[command]
-        return [command, typeof hotkey === 'string' && hotkey !== '' ? hotkey : DEFAULT_EDITOR_HOTKEYS[command]]
+        return [command, typeof hotkey === 'string' && hotkey !== NO_HOTKEY ? hotkey : DEFAULT_EDITOR_HOTKEYS[command]]
     })) as EditorHotkeys
 }
 

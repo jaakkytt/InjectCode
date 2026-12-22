@@ -5,10 +5,11 @@ import { IconButton, TextField, Typography } from '@mui/material'
 
 import { useAccordionTitleBehavior } from './AccordionTitle.behavior'
 import { Props } from './AccordionTitle.types'
-import { actionIconWrapperSx, titleValueSx } from './AccordionTitle.styles'
+import { actionIconWrapperSx, captionSx, titleValueSx } from './AccordionTitle.styles'
 
 export default function AccordionTitle({
     value,
+    caption,
     allowEditing,
     onChange,
     inputValidator = (input: string) => input.trim() === '' ? 'This field cannot be empty' : undefined,
@@ -22,13 +23,22 @@ export default function AccordionTitle({
         inputTransformer,
     })
 
+    const readOnlyTitle = (
+        <Typography component="span" sx={titleValueSx}>
+            {inputValue}
+            {caption && (
+                <Typography component="span" variant="body2" sx={captionSx}>
+                    {' '}{caption}
+                </Typography>
+            )}
+        </Typography>
+    )
+
     if (!allowEditing) {
         return (
             <>
                 {children}
-                <Typography component="span" sx={titleValueSx}>
-                    {inputValue}
-                </Typography>
+                {readOnlyTitle}
             </>
         )
     }
@@ -47,9 +57,7 @@ export default function AccordionTitle({
                         <EditIcon />
                     </IconButton>
                 </Typography>
-                <Typography component="span" sx={titleValueSx}>
-                    {inputValue}
-                </Typography>
+                {readOnlyTitle}
             </>
         )
     }

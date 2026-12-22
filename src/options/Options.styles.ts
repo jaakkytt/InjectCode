@@ -1,5 +1,6 @@
 import AdsClickIcon from '@mui/icons-material/AdsClick'
 import BoltIcon from '@mui/icons-material/Bolt'
+import MuiDeleteIcon from '@mui/icons-material/Delete'
 import LocationOnIcon from '@mui/icons-material/LocationOn'
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined'
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew'
@@ -37,6 +38,11 @@ export const TopBarLogo = styled('img')(({ theme }) => ({
 }))
 
 export const RunIcon = styled(PlayCircleOutlineIcon)(({ theme }) => ({
+    verticalAlign: 'middle',
+    color: theme.palette.primary.main,
+}))
+
+export const DeleteIcon = styled(MuiDeleteIcon)(({ theme }) => ({
     verticalAlign: 'middle',
     color: theme.palette.primary.main,
 }))

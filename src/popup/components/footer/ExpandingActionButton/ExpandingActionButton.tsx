@@ -14,7 +14,8 @@ import { useExpandingActionButtonBehavior } from './ExpandingActionButton.behavi
 import { popperSx, stackSx } from './ExpandingActionButton.styles'
 
 const ExpandingActionButton = () => {
-    const { open, isUrlOpen, isJsOpen, isCssOpen, anchorRef, handlers } = useExpandingActionButtonBehavior()
+    const { open, isUrlOpen, isJsOpen, isCssOpen, actionsPlacement, anchorRef, handlers } =
+        useExpandingActionButtonBehavior()
 
     return (
         <>
@@ -31,7 +32,7 @@ const ExpandingActionButton = () => {
                 <Popper
                     sx={popperSx}
                     open={open}
-                    placement={'left'}
+                    placement={actionsPlacement}
                     anchorEl={anchorRef.current}
                     role={undefined}
                     transition
@@ -41,7 +42,7 @@ const ExpandingActionButton = () => {
                         <Fade {...TransitionProps} >
                             <div>
                                 <ClickAwayListener onClickAway={handlers.clickAway}>
-                                    <Stack spacing={2} direction="row" sx={stackSx}>
+                                    <Stack direction="row" sx={stackSx}>
                                         <ActionFab label="URL" icon={LinkIcon} onClick={handlers.openUrlDialog} />
                                         <ActionFab label="Style" icon={CssIcon} onClick={handlers.openCssDialog} />
                                         <ActionFab
