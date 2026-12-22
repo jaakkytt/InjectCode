@@ -14,6 +14,7 @@ import { Alert, AppBar, Toolbar } from '@mui/material'
 
 import AddIconRef from '../shared/components/AddIconRef'
 import { isUserScriptsEnabled } from '../shared/service/userScripts'
+import AlwaysOnSyncNotice from './AlwaysOnSyncNotice'
 import BackupNotice from './backup/BackupNotice'
 import ExportButton from './backup/ExportButton'
 import ImportButton from './backup/ImportButton'
@@ -34,7 +35,6 @@ import ViewRestoreModeSelect from './inputs/ViewRestoreModeSelect'
 import ExtensionErrorLink from './links/ExtensionErrorLink'
 import ExtensionSettingsLink from './links/ExtensionSettingsLink'
 import ExternalLink from './links/ExternalLink'
-import ReregisterAlwaysOnLink from './links/ReregisterAlwaysOnLink'
 import ResetTooltipsLink from './links/ResetTooltipsLink'
 import { AlwaysOnTimingProvider } from './providers/AlwaysOnTimingProvider'
 import { BackupProvider } from './providers/BackupProvider'
@@ -117,6 +117,17 @@ const Options = () => (
                             message. Version 2 changed what scripts can rely on, so read the{' '}
                             <ExternalLink href={CHANGELOG_URL}>changelog</ExternalLink> and review each script before
                             you enable it.
+                        </>}
+                    />
+
+                    <AlwaysOnSyncNotice
+                        restored={<>
+                            Your <AlwaysOnModeIcon /> <Warning>Always on</Warning> scripts were missing from Chrome
+                            and have been registered again. Reload the pages you want them on.
+                        </>}
+                        failed={<>
+                            Registering your <AlwaysOnModeIcon /> <Warning>Always on</Warning> scripts failed, so they
+                            may not run. See <em>Finding errors</em> below.
                         </>}
                     />
 
@@ -389,9 +400,10 @@ const Options = () => (
                         </SectionHeading>
                         <SectionText>
                             Your scripts are stored only in this browser profile. They are not synced between devices,
-                            nothing is sent anywhere, and they are deleted if you uninstall the extension. Export them
-                            to a file to keep a copy, and import that file to bring them back. Importing never deletes
-                            a script, but it does replace the ones with the same ID. Only import scripts you trust.
+                            nothing is sent anywhere, and <b>your scripts are deleted if you uninstall the
+                            extension</b>. Export them to a file to keep a copy, and import that file to bring them
+                            back. Importing never deletes a script, but it does replace the ones with the same ID.
+                            Only import scripts you trust.
                         </SectionText>
                         <BackupProvider>
                             <ButtonRow>
@@ -701,11 +713,34 @@ const Options = () => (
                                 </TroubleshootingHeading>
                                 <TopicText>
                                     If you added, imported or changed <AlwaysOnModeIcon /> <Warning>Always on</Warning>
-                                    {' '}scripts while "Allow User Scripts" was off, Chrome doesn't know about them
-                                    yet, so they won't run automatically after you turn it on. Click{' '}
-                                    <ReregisterAlwaysOnLink>Re-register Always on scripts</ReregisterAlwaysOnLink>,
-                                    then reload the pages you want them on.
+                                    {' '}scripts while "Allow User Scripts" was off, Chrome may not know about them
+                                    yet. After turning it on, open the popup or reload this page to register them, then
+                                    reload the pages you want them on.
                                 </TopicText>
+                            </TroubleshootingTopic>
+
+                            <TroubleshootingTopic>
+                                <TroubleshootingHeading expandIcon={<ExpandMoreIcon />}>
+                                    <AlwaysOnModeIcon /> <Warning>Always on</Warning> scripts stopped running after an
+                                    InjectCode update
+                                </TroubleshootingHeading>
+                                <TopicText>
+                                    Chrome forgets all <AlwaysOnModeIcon /> <Warning>Always on</Warning> scripts
+                                    whenever InjectCode is updated, and InjectCode registers them again in the
+                                    background right after. Rarely, Chrome fails to start InjectCode's background
+                                    worker after an update, and the scripts stay off.
+                                </TopicText>
+                                <TopicList>
+                                    <li>
+                                        Opening the popup or this page registers missing scripts again, and a notice
+                                        tells you when that happened. Reload the pages you want them on.
+                                    </li>
+                                    <li>
+                                        To bring the background worker back, open the <ExtensionSettingsLink /> and
+                                        click the <em>service worker</em> link under <em>Inspect views</em>. If that
+                                        doesn't help, turn InjectCode off and on again there.
+                                    </li>
+                                </TopicList>
                             </TroubleshootingTopic>
 
                             <TroubleshootingTopic>

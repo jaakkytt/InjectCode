@@ -19,6 +19,10 @@ export class OptionsPage {
         return this.page.getByRole('heading', { name: setting, exact: true }).locator('../..').getByRole('textbox')
     }
 
+    alwaysOnRestoredNotice(): Locator {
+        return this.page.getByRole('alert').filter({ hasText: 'have been registered again' })
+    }
+
     async waitForSettings(): Promise<void> {
         await expect(this.page.getByRole('heading', { name: 'Appearance' })).toBeVisible()
     }

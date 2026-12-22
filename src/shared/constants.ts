@@ -28,4 +28,4 @@ export const SESSION_STORAGE_BROWSER_SESSION_ID = 'browserSessionId'
 export const STORAGE_INJECTION_TIMEOUT = 'injectionTimeout'
 export const STORAGE_EDITOR_SETTINGS = 'editorSettings'
 
-export const MESSAGE_RESYNC_ALWAYS_ON = 'resyncAlwaysOn'
+export const LOCK_ALWAYS_ON_SYNC = 'alwaysOnSync'

@@ -1,5 +1,6 @@
-import React, { useEffect, useReducer, useRef } from 'react'
+import React, { useCallback, useEffect, useReducer, useRef } from 'react'
 
+import { usePersistentScriptsSync } from '../shared/hooks/usePersistentScriptsSync'
 import { storage } from '../shared/service/storageApi'
 import { ScriptsByPattern } from '../shared/types'
 import Footer from './components/footer/Footer'
@@ -24,10 +25,17 @@ const SAVE_FAILED_MESSAGE = new Message(
     'error',
 )
 
+const ALWAYS_ON_RESTORED_MESSAGE = new Message(
+    'Always on scripts were missing from Chrome and have been registered again. Reload the pages you want them on.',
+    'info',
+)
+
 const Popup = () => {
     const persistedScripts = useRef<ScriptsByPattern | null>(null)
     const currentUrl = useCurrentUrl()
     const { show } = useFeedbackDispatch()
+
+    usePersistentScriptsSync(useCallback(() => show(ALWAYS_ON_RESTORED_MESSAGE), [show]))
 
     const [state, dispatch] = useReducer(urlsRootReducer, {
         committed: { [SHARED_CODE]: [] },
