@@ -1,5 +1,5 @@
 import { SHARED_CODE } from '../../src/shared/constants'
-import type { Script, ScriptsByPattern, ScriptType } from '../../src/shared/types'
+import type { Script, ScriptRunMode, ScriptsByPattern, ScriptType } from '../../src/shared/types'
 
 export const SITE_A = '*://a.example/*'
 export const SITE_A_PAGE = '*://a.example/page*'
@@ -50,8 +50,32 @@ export const SCRIPTS: ScriptsByPattern = {
     ],
 }
 
-function script(id: string, title: string, type: ScriptType, content: string): Script {
-    return { id, title, secondaryText: '', content, runMode: 'active', type }
+export const SITE_SPELLED_BY_CHROME = 'https://EXAMPLE.com/Path*'
+
+export const ALWAYS_ON_SCRIPTS: ScriptsByPattern = {
+    [SHARED]: [
+        script('js-sigma', 'Sigma', 'js', 'console.log("sigma")', 'always'),
+    ],
+    [SITE_A]: [
+        script('js-alpha', 'Alpha', 'js', 'console.log("alpha")', 'always'),
+        script('css-gamma', 'Gamma', 'css', 'body { color: red }', 'always'),
+    ],
+    [SITE_B]: [
+        script('js-delta', 'Delta', 'js', 'console.log("delta")'),
+    ],
+    [SITE_SPELLED_BY_CHROME]: [
+        script('js-zeta', 'Zeta', 'js', 'console.log("zeta")', 'always'),
+    ],
+}
+
+function script(
+    id: string,
+    title: string,
+    type: ScriptType,
+    content: string,
+    runMode: ScriptRunMode = 'active',
+): Script {
+    return { id, title, secondaryText: '', content, runMode, type }
 }
 
 function fillerScripts(): Script[] {

@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 
+import { LOCK_ALWAYS_ON_SYNC } from '../../src/shared/constants'
+
 const DRAG_STEPS = 12
 
 export type ViewName = 'Currently Matching' | 'All Scripts'
@@ -98,6 +100,14 @@ export class PopupPage {
 
     saveTitleButton(header: Locator): Locator {
         return header.getByRole('button', { name: 'Save' })
+    }
+
+    feedback(): Locator {
+        return this.page.getByRole('alert')
+    }
+
+    async waitForAlwaysOnSync(): Promise<void> {
+        await this.page.evaluate(lock => navigator.locks.request(lock, () => undefined), LOCK_ALWAYS_ON_SYNC)
     }
 
     async waitForLists(): Promise<void> {

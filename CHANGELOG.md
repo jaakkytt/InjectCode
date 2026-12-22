@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **[#15]** *Always on* scripts that Chrome dropped, as can happen after an extension update, are registered again
+  when the popup or options page opens or the background worker starts
+
 ## [2.1.0] - 2026-12-22
 
 ### Changed
@@ -70,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - added global function openTab(url) to open a new tab within your script (avoid recursion)
 - added global XhrMonitor object for working with ajax pages
 
+[#15]: https://github.com/jaakkytt/InjectCode/issues/15
 [#12]: https://github.com/jaakkytt/InjectCode/issues/12
 [#11]: https://github.com/jaakkytt/InjectCode/issues/11
 [#10]: https://github.com/jaakkytt/InjectCode/issues/10

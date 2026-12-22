@@ -1,19 +1,6 @@
-import { isUserScriptsEnabled } from '../../shared/service/userScripts'
-import { ALL_URL, MESSAGE_RESYNC_ALWAYS_ON } from '../../shared/constants'
-
-export type AlwaysOnResyncResult = 'reregistered' | 'notAllowed' | 'failed'
+import { ALL_URL } from '../../shared/constants'
 
 export type SiteAccess = 'allSites' | 'specificSites' | 'onClick'
-
-export async function requestAlwaysOnResync(): Promise<AlwaysOnResyncResult> {
-    if (!await isUserScriptsEnabled()) {
-        return 'notAllowed'
-    }
-
-    const succeeded = await chrome.runtime.sendMessage(MESSAGE_RESYNC_ALWAYS_ON)
-
-    return succeeded === true ? 'reregistered' : 'failed'
-}
 
 export async function isFileAccessEnabled(): Promise<boolean> {
     try {
