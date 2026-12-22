@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-22
+
 ### Changed
 
 - **[#11]** Improved tooltips and guidance notes on how scripts run, Shared scripts in particular
@@ -75,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#8]: https://github.com/jaakkytt/InjectCode/issues/8
 [#6]: https://github.com/jaakkytt/InjectCode/issues/6
 [#4]: https://github.com/jaakkytt/InjectCode/issues/4
+[2.1.0]: https://github.com/jaakkytt/InjectCode/tree/v2.1.0
 [2.0.0]: https://github.com/jaakkytt/InjectCode/tree/v2.0.0
 [1.1.0]: https://github.com/jaakkytt/InjectCode/tree/v1.1.0
 [1.0.0]: https://github.com/jaakkytt/InjectCode/tree/v1.0.0
